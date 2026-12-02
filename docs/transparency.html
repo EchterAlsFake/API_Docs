@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09090b">
+    <title>AI Transparency Statement — EAF Ecosystem</title>
+    <meta name="description" content="EchterAlsFake's statement on AI usage, engineering principles, human development, and code ownership.">
+    <link rel="stylesheet" href="../assets/docs.css">
+    <link rel="stylesheet" href="../assets/transparency.css">
+    <script src="../assets/docs.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="mobile-header">
+        <a class="mobile-brand" href="../">EAF Docs</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" hidden></div>
+
+    <div class="docs-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Transparency navigation">
+            <div class="sidebar-header">
+                <a href="../" class="sidebar-logo">
+                    <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
+                    <span class="sidebar-logo-text">EAF Documentation</span>
+                </a>
+                <span class="sidebar-version">Transparency</span>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="nav-section-title">Documentation</div>
+                <a href="../" class="nav-link">Back to portal</a>
+                <div class="nav-section-title">Statement</div>
+                <a href="#philosophy" class="nav-link active">Philosophy</a>
+                <a href="#usage" class="nav-link">Where AI is used</a>
+                <a href="#principles" class="nav-link">Engineering principles</a>
+                <a href="#distribution" class="nav-link">Tool distribution</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/EchterAlsFake" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>EchterAlsFake on GitHub</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="docs-stage">
+            <div class="docs-grid">
+                <main class="main-content" id="main-content" tabindex="-1">
+                    <header class="hero">
+                        <nav class="breadcrumbs" aria-label="Breadcrumb">
+                            <a href="../">Documentation</a>
+                            <span aria-hidden="true">/</span>
+                            <span>AI transparency</span>
+                        </nav>
+                        <div class="hero-eyebrow">Engineering disclosure</div>
+                        <h1>AI transparency statement</h1>
+                        <p>How AI-assisted work fits into the engineering, review, and ownership of these projects.</p>
+                    </header>
+
+                    <article class="content-area">
+                        <section class="section" id="philosophy-section">
+                            <span class="section-anchor" id="philosophy"></span>
+                            <h2>Philosophy</h2>
+                            <p class="lede">I want to be explicit about where AI assistance is used, especially as generated code becomes common in public software.</p>
+                            <div class="info-box note">
+                                <div class="info-box-title">Core approach</div>
+                                I use AI for focused assistance and repetitive work. Architecture, acceptance criteria, testing, and final decisions remain human responsibilities.
+                            </div>
+                        </section>
+
+                        <section class="section" id="usage-section">
+                            <span class="section-anchor" id="usage"></span>
+                            <h2>Where AI is used</h2>
+                            <p>AI is applied to bounded tasks where it reduces mechanical work or helps investigate an unfamiliar implementation detail.</p>
+                            <div class="task-grid">
+                                <article class="task-card"><h3>Documentation</h3><p>Structuring references, descriptions, and examples for review.</p></article>
+                                <article class="task-card"><h3>Repository READMEs</h3><p>Formatting introductions, feature summaries, and installation guidance.</p></article>
+                                <article class="task-card"><h3>Server UI</h3><p>Implementing and revising HTML templates and responsive CSS.</p></article>
+                                <article class="task-card"><h3>Core networking</h3><p>Investigating and reviewing async networking and connection handling.</p></article>
+                                <article class="task-card"><h3>Logic and calculations</h3><p>Assistance with progress reporting, terminal calculations, and async data flow.</p></article>
+                            </div>
+                        </section>
+
+                        <section class="section" id="principles-section">
+                            <span class="section-anchor" id="principles"></span>
+                            <h2>Engineering principles</h2>
+                            <p>I do not delegate entire projects or architectural ownership to a model. AI is used when a problem requires deeper investigation than a routine search, or when working in a language or concept outside my main expertise.</p>
+                            <div class="info-box tip">
+                                <div class="info-box-title">Review and testing</div>
+                                Python code and Qt interactions are reviewed and tested by a human before they are pushed.
+                            </div>
+                            <p>The goal is to automate lower-value mechanical work and reserve human time for defining the problem, evaluating tradeoffs, and verifying that the result is useful.</p>
+
+                            <figure class="metric-card">
+                                <figcaption>
+                                    <span>Estimated authorship ratio</span>
+                                    <strong>90% human / 10% AI-assisted</strong>
+                                </figcaption>
+                                <progress value="90" max="100">90%</progress>
+                                <p>This is an estimated average from external tracking services and varies by project. The scraper packages are predominantly written by hand.</p>
+                            </figure>
+
+                            <div class="info-box note">
+                                <div class="info-box-title">Human ownership</div>
+                                AI makes it possible to maintain several free and commercial projects in parallel, but responsibility for what ships remains with the developer.
+                            </div>
+                        </section>
+
+                        <section class="section" id="distribution-section">
+                            <span class="section-anchor" id="distribution"></span>
+                            <h2>Tool distribution</h2>
+                            <p>Estimated distribution of AI tools used in the development workflow.</p>
+                            <div class="distribution-list">
+                                <div class="distribution-item"><div><span>Gemini 3.1 Pro</span><strong>80%</strong></div><progress value="80" max="100">80%</progress></div>
+                                <div class="distribution-item"><div><span>Claude Opus 4.6</span><strong>15%</strong></div><progress value="15" max="100">15%</progress></div>
+                                <div class="distribution-item"><div><span>Gemini Flash 3.5</span><strong>5%</strong></div><progress value="5" max="100">5%</progress></div>
+                            </div>
+                            <h3>Bottom line</h3>
+                            <p>I understand and take responsibility for the code I publish. AI-assisted output is not pushed blindly.</p>
+                        </section>
+                    </article>
+
+                    <footer class="page-footer">
+                        <span>© 2023–2026 <a href="https://github.com/EchterAlsFake">Johannes Habel</a> · AGPLv3</span>
+                        <span><a href="../">Documentation portal</a> · <a href="../eaf_base_api/">eaf_base_api</a></span>
+                    </footer>
+                </main>
+
+                <aside class="page-toc" aria-label="On this page">
+                    <div class="page-toc-inner">
+                        <p class="page-toc-title">On this page</p>
+                        <nav id="pageTocList"></nav>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <a href="#main-content" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+</body>
+</html>

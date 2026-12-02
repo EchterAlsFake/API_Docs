@@ -1,0 +1,1075 @@
+<!-- ============================================================
+     XVideos API Documentation — Content File
+     ============================================================ -->
+
+<!-- META -->
+<!-- SLOT:TITLE = XVideos API -->
+<!-- SLOT:HERO_TITLE = XVideos API -->
+<!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for XVideos. Fetch videos, metadata, pornstar profiles, channels, playlists, and download content — all powered by the eaf_base_api networking engine. -->
+<!-- SLOT:VERSION = 3.0.0 -->
+<!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-xvideos -->
+<!-- SLOT:PYPI_PACKAGE = unofficial-api-for-xvideos -->
+
+<!-- SIDEBAR_NAV -->
+<!-- BEGIN:SIDEBAR_NAV -->
+<div class="nav-section-title">Getting Started</div>
+<a href="#installation" class="nav-link">Installation</a>
+<a href="#quickstart" class="nav-link">Quick Start</a>
+<a href="#configuration" class="nav-link">Configuration</a>
+
+<div class="nav-section-title">Core Objects</div>
+<div class="nav-collapsible">
+    <a href="#client" class="nav-link nav-link-parent">Client <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#client-get_video" class="nav-link nav-link-sub">get_video()</a>
+        <a href="#client-search" class="nav-link nav-link-sub">search()</a>
+        <a href="#client-get_playlist" class="nav-link nav-link-sub">get_playlist()</a>
+        <a href="#client-get_pornstar" class="nav-link nav-link-sub">get_pornstar()</a>
+        <a href="#client-get_channel" class="nav-link nav-link-sub">get_channel()</a>
+        <a href="#client-get_account" class="nav-link nav-link-sub">get_account()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#video" class="nav-link nav-link-parent">Video <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#video-download" class="nav-link nav-link-sub">download()</a>
+        <a href="#video-get_author" class="nav-link nav-link-sub">get_author</a>
+        <a href="#video-get_pornstars" class="nav-link nav-link-sub">get_pornstars</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#channel" class="nav-link nav-link-parent">Channel <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#channel-videos" class="nav-link nav-link-sub">videos()</a>
+        <a href="#channel-worked_for_with" class="nav-link nav-link-sub">worked_for_with()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#pornstar" class="nav-link nav-link-parent">Pornstar <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#pornstar-videos" class="nav-link nav-link-sub">videos()</a>
+        <a href="#pornstar-worked_for_with" class="nav-link nav-link-sub">worked_for_with()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#account" class="nav-link nav-link-parent">Account <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#account-get_liked_videos" class="nav-link nav-link-sub">get_liked_videos()</a>
+        <a href="#account-get_recommended_videos" class="nav-link nav-link-sub">get_recommended_videos()</a>
+        <a href="#account-get_watch_later_videos" class="nav-link nav-link-sub">get_watch_later_videos()</a>
+    </div>
+</div>
+
+<div class="nav-section-title">Features</div>
+<a href="#searching" class="nav-link">Search & Filtering</a>
+<a href="#downloading" class="nav-link">Downloading</a>
+<a href="#pagination" class="nav-link">Pagination & Iterators</a>
+<a href="#error-handling" class="nav-link">Error Handling</a>
+
+<div class="nav-section-title">Extras</div>
+<a href="#cli" class="nav-link">CLI Usage</a>
+<a href="#changelog" class="nav-link">Changelog</a>
+<a href="#platforms" class="nav-link">Platforms</a>
+<!-- END:SIDEBAR_NAV -->
+
+<!-- MAIN_CONTENT -->
+<!-- BEGIN:MAIN_CONTENT -->
+
+<!-- ================================================================
+     DISCLAIMER & FEATURES
+     ================================================================ -->
+<div class="section" id="intro-section">
+    <div class="info-box warning" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.08); color: #fca5a5;">
+        <div class="info-box-title" style="color: #ef4444; font-size: 14px;">⚠️ Legal Disclaimer</div>
+        I maintain this independent project. It is not affiliated with, endorsed by, or sponsored by the supported website. Use only content and accounts you are entitled to access, and respect applicable laws, platform terms and third-party rights. The software does not grant rights to download or redistribute content. My statutory responsibilities and liability remain unaffected.
+    </div>
+
+    <div class="info-box success" style="margin-top: 24px;">
+        <div class="info-box-title" style="font-size: 14px;">💚 Support & Commercial Licensing</div>
+        If you find this project helpful, please consider donating to support its continued development! <br><br>
+        
+        <div style="margin: 16px 0;">
+            <a href="https://nowpayments.io/donation/EchterAlsFake" class="btn-donate" target="_blank" rel="noreferrer noopener" style="border-bottom: none;">
+                <span style="font-size: 20px;">💎</span> Donate Crypto
+            </a>
+        </div>
+        
+        <strong>Other Options:</strong><br>
+        • <a href="https://paypal.me/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">PayPal</a><br>
+        • <a href="https://ko-fi.com/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">Ko-Fi</a><br><br>
+        
+        For extended features, enterprise integrations, or custom commercial licensing, please contact 
+        <a href="mailto:support@echteralsfake.me" style="color: #4ade80; font-weight: 600; text-decoration: underline;">support@echteralsfake.me</a>.
+    </div>
+
+    </div>
+
+
+<div class="section" id="installation-section">
+    <span class="section-anchor" id="installation"></span>
+    <h2><span class="section-icon">📦</span> Installation</h2>
+
+    <p>Install from PyPI using pip:</p>
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code>pip install unofficial-api-for-xvideos</code></pre>
+    </div>
+
+    <p>For <strong>TS → MP4 remuxing</strong> and metadata tagging support (recommended for HLS downloads with <code>remux=True</code>), ensure <code>ffmpeg</code> is installed on your system <code>PATH</code> (or set <code>RuntimeConfig.ffmpeg_path</code>).</p>
+
+    <div class="info-box note">
+        <div class="info-box-title">Note</div>
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
+    </div>
+
+<p>Release <strong>3.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
+</div>
+
+<div class="section" id="quickstart-section">
+    <span class="section-anchor" id="quickstart"></span>
+    <h2><span class="section-icon">🚀</span> Quick Start</h2>
+
+    <p>Every method in this API is <strong>asynchronous</strong>. You need to run your code inside an <code>async</code> function:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">import</span> asyncio
+<span class="token-keyword">from</span> xvideos_api <span class="token-keyword">import</span> Client
+
+<span class="token-keyword">async def</span> <span class="token-function">main</span>():
+    client = <span class="token-class">Client</span>()
+
+    <span class="token-comment"># Fetch a video</span>
+    video = <span class="token-keyword">await</span> client.get_video(<span class="token-string">"https://www.xvideos.com/video..."</span>)
+
+    <span class="token-comment"># Access metadata</span>
+    <span class="token-builtin">print</span>(video.title)
+    <span class="token-builtin">print</span>(video.views)
+    <span class="token-builtin">print</span>(video.likes)
+
+    <span class="token-comment"># Download the video</span>
+    <span class="token-keyword">from</span> xvideos_api <span class="token-keyword">import</span> DownloadConfigHLS
+    config = <span class="token-class">DownloadConfigHLS</span>(quality=<span class="token-string">"best"</span>, path=<span class="token-string">"./downloads"</span>)
+    <span class="token-keyword">await</span> video.download(configuration=config)
+
+asyncio.run(main())</code></pre>
+    </div>
+</div>
+
+<div class="section" id="configuration-section">
+    <span class="section-anchor" id="configuration"></span>
+    <h2><span class="section-icon">⚙️</span> Configuration</h2>
+
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code>. Pass a custom <code>BaseCore</code> to configure its singular proxy, bounded request attempts, timeouts, and other networking behavior.</p>
+    <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> RuntimeConfig
+<span class="token-keyword">from</span> xvideos_api <span class="token-keyword">import</span> Client
+
+my_config = <span class="token-class">RuntimeConfig</span>()
+my_config.proxy = <span class="token-string">"socks5://127.0.0.1:9050"</span>
+my_config.request_attempts = <span class="token-number">3</span>
+
+core = <span class="token-class">BaseCore</span>(configuration=my_config)
+client = <span class="token-class">Client</span>(core=core)</code></pre>
+    </div>
+</div>
+
+<hr>
+
+<div class="section" id="client-section">
+    <span class="section-anchor" id="client"></span>
+    <h2><span class="section-icon">🔌</span> Client</h2>
+
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile AJAX responses are parsed as JSON. Model aliases normalize only the leading path component to <code>/pornstars/</code>; profile tab/page suffixes are removed without changing the slug or mirror host. Relative video links retain the listing origin. Quickies are not supported by the video profile iterator.</p>
+    <p>The <code>Client</code> class is your <strong>entry point</strong> for all interactions. It manages the session and provides methods to fetch videos, search, and access channels/pornstars.</p>
+
+    <h3>Methods</h3>
+
+    <!-- get_video -->
+    <span class="section-anchor" id="client-get_video"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Video <code>get_video()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a video page and returns a populated <code>Video</code> object.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_video(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Video</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The full XVideos video URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), fetches and parses the HTML page for full metadata</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Video</span>
+    </div>
+
+    <!-- search -->
+    <span class="section-anchor" id="client-search"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Search Videos <code>search()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Searches for videos and yields results as an async generator. See <a href="#searching">Search &amp; Filtering</a> for details.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search(
+    query: <span class="token-builtin">str</span>,
+    sorting_sort: <span class="token-builtin">str</span> | Sort = Sort.Sort_relevance,
+    sorting_date: <span class="token-builtin">str</span> | SortDate = SortDate.Sort_all,
+    sorting_time: <span class="token-builtin">str</span> | SortVideoTime = SortVideoTime.Sort_all,
+    sort_quality: <span class="token-builtin">str</span> | SortQuality = SortQuality.Sort_all,
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search terms</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads <code>html</code>.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_playlist -->
+    <span class="section-anchor" id="client-get_playlist"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Playlist <code>get_playlist()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches videos from a playlist page by page.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_playlist(
+    url: <span class="token-builtin">str</span>,
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The playlist URL</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_pornstar -->
+    <span class="section-anchor" id="client-get_pornstar"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Pornstar Profile <code>get_pornstar()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a pornstar profile.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_pornstar(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Pornstar</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Pornstar</span>
+    </div>
+
+    <!-- get_channel -->
+    <span class="section-anchor" id="client-get_channel"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Channel Profile <code>get_channel()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a channel profile.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_channel(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Channel</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Channel</span>
+    </div>
+
+    <!-- get_account -->
+    <span class="section-anchor" id="client-get_account"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Account <code>get_account()</code></h3>
+            <div class="method-tags">
+                <span class="tag">standard</span>
+            </div>
+        </div>
+        <div class="method-desc">Creates an <code>Account</code> instance for authenticated actions using cookies. See <a href="#account">Account</a>.</div>
+        <div class="method-signature">client.get_account(
+    cookies: <span class="token-builtin">dict</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; Account</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Account</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Search starts at page one and fetches one page by default. Use <code>pages="all"</code> for the full listing. Spaces are encoded once. Both <code>Channel</code> and <code>Account</code> are available from the package exports.</p>
+</div>
+
+<div class="section" id="video-section">
+    <span class="section-anchor" id="video"></span>
+    <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><code>performers</code> pairs HTML profile labels with their URLs. <code>publish_date_source</code> identifies <code>uploadDate</code> when the structured date is present.</p>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with all its metadata.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video page URL</td></tr>
+                <tr><td><code>title</code></td><td><code>str | None</code></td><td>Video title</td></tr>
+                <tr><td><code>description</code></td><td><code>str | None</code></td><td>Video description</td></tr>
+                <tr><td><code>thumbnail_url</code></td><td><code>str | None</code></td><td>Thumbnail image URL</td></tr>
+                <tr><td><code>preview_video_url</code></td><td><code>str | None</code></td><td>Short preview clip URL</td></tr>
+                <tr><td><code>publish_date</code></td><td><code>str | None</code></td><td>Upload date</td></tr>
+                <tr><td><code>content_url</code></td><td><code>str | None</code></td><td>Direct content URL</td></tr>
+                <tr><td><code>tags</code></td><td><code>list | None</code></td><td>List of tag strings</td></tr>
+                <tr><td><code>views</code></td><td><code>str | None</code></td><td>View count</td></tr>
+                <tr><td><code>likes</code></td><td><code>str | None</code></td><td>Like count</td></tr>
+                <tr><td><code>dislikes</code></td><td><code>str | None</code></td><td>Dislike count</td></tr>
+                <tr><td><code>rating_votes</code></td><td><code>str | None</code></td><td>Total rating votes</td></tr>
+                <tr><td><code>comment_count</code></td><td><code>str | None</code></td><td>Comment count</td></tr>
+                <tr><td><code>author_link</code></td><td><code>str | None</code></td><td>Uploader profile URL</td></tr>
+                <tr><td><code>length</code></td><td><code>str | None</code></td><td>Video duration</td></tr>
+                <tr><td><code>pornstars_urls</code></td><td><code>list | None</code></td><td>URLs of pornstars featured</td></tr>
+                <tr><td><code>embed_url</code></td><td><code>str | None</code></td><td>Embeddable iframe URL</td></tr>
+                <tr><td><code>cdn_url</code></td><td><code>str | None</code></td><td>Optional CDN URL carried by listing data</td></tr>
+                <tr><td><code>m3u8_base_url</code></td><td><code>str | None</code></td><td>HLS master playlist URL</td></tr>
+                <tr><td><code>video_id</code></td><td><code>str | None</code></td><td>Internal video ID</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- download -->
+    <span class="section-anchor" id="video-download"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Download Video <code>download()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Downloads the video using the HLS threaded downloader. The video title is automatically appended to the output path unless <code>no_title=True</code>.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> video.download(
+    configuration: DownloadConfigHLS
+) -&gt; <span class="token-builtin">bool</span> | DownloadReport</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigHLS</span> <span class="param-desc">— Download settings (quality, path, etc.). See <a href="#downloading">Downloading</a>.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ bool | DownloadReport</span>
+    </div>
+
+    <!-- get_author -->
+    <span class="section-anchor" id="video-get_author"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Author Channel <code>get_author</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-property">property</span>
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Lazily loads and returns the uploader's <code>Channel</code> object.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> video.get_author -> Channel | <span class="token-keyword">None</span></div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Channel | None</span>
+    </div>
+
+    <!-- get_pornstars -->
+    <span class="section-anchor" id="video-get_pornstars"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Performers <code>get_pornstars</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-property">property</span>
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Yields <code>Pornstar</code> objects for each featured performer.</div>
+        <div class="method-signature"><span class="token-keyword">async for</span> star <span class="token-keyword">in</span> video.get_pornstars -> Pornstar</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[Pornstar, None]</span>
+    </div>
+
+    <div class="info-box tip">
+        <div class="info-box-title">Tip — Lazy Loading</div>
+        All objects inherit from <code>BaseMedia</code>. Accessing an unresolved attribute raises <code>DataNotLoadedError</code>. Use <code>await media.load_sources("html")</code> to load a complete source or <code>await media.load_fields(...)</code> for selected fields. By default, <code>client.get_video(..., load_html=True)</code> calls <code>load_sources("html")</code> and populates the HTML-backed attributes.
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Author and performer helpers support both compatibility styles: <code>await video.get_author</code> or <code>await video.get_author(load_html=False)</code>; <code>async for star in video.get_pornstars</code> or <code>async for star in video.get_pornstars(load_html=False)</code>. Lazy-loaded thumbnails replace blank image placeholders, and listing titles exclude duration badges.</p>
+</div>
+
+<div class="section" id="channel-section">
+    <span class="section-anchor" id="channel"></span>
+    <h2><span class="section-icon">📺</span> Channel</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseChannelPornstar</code> → <code>BaseMedia</code>. Represents a channel profile.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>Channel profile URL</td></tr>
+                <tr><td><code>name</code></td><td><code>str | None</code></td><td>Channel name</td></tr>
+                <tr><td><code>thumbnail_url</code></td><td><code>str | None</code></td><td>Profile picture URL</td></tr>
+                <tr><td><code>total_videos</code></td><td><code>int | None</code></td><td>Number of uploaded videos</td></tr>
+                <tr><td><code>per_page</code></td><td><code>int | None</code></td><td>Number of videos returned per listing page</td></tr>
+                <tr><td><code>total_pages</code></td><td><code>int | None</code></td><td>Calculated number of video pages</td></tr>
+                <tr><td><code>profile_hits</code></td><td><code>str | None</code></td><td>Total profile views</td></tr>
+                <tr><td><code>subscribers</code></td><td><code>str | None</code></td><td>Subscriber count</td></tr>
+                <tr><td><code>total_videos_views</code></td><td><code>str | None</code></td><td>Total views across all videos</td></tr>
+                <tr><td><code>signed_up</code></td><td><code>str | None</code></td><td>Registration date</td></tr>
+                <tr><td><code>last_activity</code></td><td><code>str | None</code></td><td>Last activity date</td></tr>
+                <tr><td><code>worked_for_with_links</code></td><td><code>list | None</code></td><td>Links to associated studios/channels</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- videos -->
+    <span class="section-anchor" id="channel-videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Channel Videos <code>videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Iterates over the channel's uploaded videos. Set <code>pages="all"</code> for a full scan.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- worked_for_with -->
+    <span class="section-anchor" id="channel-worked_for_with"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Related Channels <code>worked_for_with()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Returns a list of channels/studios this entity has worked for/with.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> channel.worked_for_with(
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>,
+    limit: <span class="token-builtin">int</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; <span class="token-builtin">list</span>[Channel]</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[Channel]</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Empty profiles terminate cleanly. Collaborator loading is bounded; an individual missing or failing profile does not abort the complete list. <code>limit</code> can cap the number of related channels loaded.</p>
+</div>
+
+<div class="section" id="pornstar-section">
+    <span class="section-anchor" id="pornstar"></span>
+    <h2><span class="section-icon">⭐</span> Pornstar</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseChannelPornstar</code>. Represents a performer profile. Has all Channel attributes <strong>plus</strong>:</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Extra Attribute</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>gender</code></td><td><code>str | None</code></td><td>Gender</td></tr>
+                <tr><td><code>age</code></td><td><code>str | None</code></td><td>Age</td></tr>
+                <tr><td><code>video_tags</code></td><td><code>str | None</code></td><td>Most common tags</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- videos -->
+    <span class="section-anchor" id="pornstar-videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Performer Videos <code>videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Iterates over the pornstar's uploaded videos. Set <code>pages="all"</code> for a full scan.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- worked_for_with -->
+    <span class="section-anchor" id="pornstar-worked_for_with"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Related Co-workers/Studios <code>worked_for_with()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Returns a list of channels/studios this performer has worked for/with.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> pornstar.worked_for_with(
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>,
+    limit: <span class="token-builtin">int</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; <span class="token-builtin">list</span>[Channel]</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[Channel]</span>
+    </div>
+</div>
+
+<div class="section" id="account-section">
+    <span class="section-anchor" id="account"></span>
+    <h2><span class="section-icon">🔑</span> Account</h2>
+    <p>Provides access to <strong>authenticated</strong> endpoints. Requires login cookies.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-comment"># Provide cookies from your browser session</span>
+my_cookies = {
+    <span class="token-string">"session_token"</span>: <span class="token-string">"&lt;your_token&gt;"</span>,
+    <span class="token-string">"session_token_auth"</span>: <span class="token-string">"&lt;your_auth_token&gt;"</span>,
+}
+
+account = client.get_account(cookies=my_cookies)
+
+<span class="token-comment"># Get your liked videos</span>
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> account.get_liked_videos(pages=<span class="token-number">3</span>):
+    <span class="token-keyword">if</span> result.succeeded:
+        <span class="token-builtin">print</span>(result.unwrap().title)</code></pre>
+    </div>
+
+    <p>These authenticated listing endpoints make the required page requests with <code>POST</code> internally. Callers pass only the public <code>IteratorConfig</code> controls and should not set private request-method fields.</p>
+
+    <h3>Methods</h3>
+
+    <!-- get_liked_videos -->
+    <span class="section-anchor" id="account-get_liked_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Liked Videos <code>get_liked_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches your liked videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_liked_videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_recommended_videos -->
+    <span class="section-anchor" id="account-get_recommended_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Recommended Videos <code>get_recommended_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches your recommended feed videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_recommended_videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_watch_later_videos -->
+    <span class="section-anchor" id="account-get_watch_later_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Watch Later Videos <code>get_watch_later_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches your watch later videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_watch_later_videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+</div>
+
+<hr>
+
+<div class="section" id="searching-section">
+    <span class="section-anchor" id="searching"></span>
+    <h2><span class="section-icon">🔍</span> Search & Filtering</h2>
+
+    <p>Use the <code>client.search()</code> method with the sorting enums for powerful filtering:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> xvideos_api.modules.sorting <span class="token-keyword">import</span> Sort, SortDate, SortVideoTime, SortQuality
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search(
+    query=<span class="token-string">"example search"</span>,
+    sorting_sort=Sort.Sort_rating,
+    sorting_date=SortDate.Sort_month,
+    sorting_time=SortVideoTime.Sort_long,
+    sort_quality=SortQuality.Sort_1080_plus,
+    pages=<span class="token-number">5</span>,
+):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()
+        <span class="token-builtin">print</span>(f<span class="token-string">"{video.title}"</span>)</code></pre>
+    </div>
+
+    <h3>Sorting Enums</h3>
+
+    <h4>Sort (Relevance)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Value</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>Sort.Sort_relevance</code></td><td>Most relevant (default)</td></tr>
+                <tr><td><code>Sort.Sort_upload_date</code></td><td>Newest first</td></tr>
+                <tr><td><code>Sort.Sort_rating</code></td><td>Highest rated</td></tr>
+                <tr><td><code>Sort.Sort_length</code></td><td>Longest first</td></tr>
+                <tr><td><code>Sort.Sort_views</code></td><td>Most viewed</td></tr>
+                <tr><td><code>Sort.Sort_random</code></td><td>Random order</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>SortDate (Time Period)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Value</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>SortDate.Sort_all</code></td><td>All time (default)</td></tr>
+                <tr><td><code>SortDate.Sort_last_3_days</code></td><td>Last 3 days</td></tr>
+                <tr><td><code>SortDate.Sort_week</code></td><td>This week</td></tr>
+                <tr><td><code>SortDate.Sort_month</code></td><td>This month</td></tr>
+                <tr><td><code>SortDate.Sort_last_3_months</code></td><td>Last 3 months</td></tr>
+                <tr><td><code>SortDate.Sort_last_6_months</code></td><td>Last 6 months</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>SortVideoTime (Duration)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Value</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>SortVideoTime.Sort_all</code></td><td>Any duration (default)</td></tr>
+                <tr><td><code>SortVideoTime.Sort_short</code></td><td>1–3 minutes</td></tr>
+                <tr><td><code>SortVideoTime.Sort_middle</code></td><td>3–10 minutes</td></tr>
+                <tr><td><code>SortVideoTime.Sort_long</code></td><td>10+ minutes</td></tr>
+                <tr><td><code>SortVideoTime.Sort_long_10_20min</code></td><td>10–20 minutes</td></tr>
+                <tr><td><code>SortVideoTime.Sort_really_long</code></td><td>20+ minutes</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>SortQuality (Resolution)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Value</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>SortQuality.Sort_all</code></td><td>Any quality (default)</td></tr>
+                <tr><td><code>SortQuality.Sort_720p</code></td><td>720p and above</td></tr>
+                <tr><td><code>SortQuality.Sort_1080_plus</code></td><td>1080p and above</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="downloading-section">
+    <span class="section-anchor" id="downloading"></span>
+    <h2><span class="section-icon">⬇️</span> Downloading</h2>
+
+    <p>All downloads are configured using the <code>DownloadConfigHLS</code> dataclass:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> xvideos_api <span class="token-keyword">import</span> DownloadConfigHLS
+
+config = <span class="token-class">DownloadConfigHLS</span>(
+    quality=<span class="token-string">"best"</span>,           <span class="token-comment"># "best", "half", "worst", or int like 720</span>
+    path=<span class="token-string">"./downloads"</span>,       <span class="token-comment"># Output directory (title auto-appended)</span>
+    no_title=<span class="token-keyword">False</span>,           <span class="token-comment"># If True, use path as exact filename</span>
+    remux=<span class="token-keyword">True</span>,               <span class="token-comment"># Convert TS segments to MP4 using FFmpeg</span>
+    metadata=video,           <span class="token-comment"># Optional: write MP4 metadata tags in a single remux pass</span>
+    return_report=<span class="token-keyword">True</span>,       <span class="token-comment"># Return DownloadReport instead of bool</span>
+)
+
+report = <span class="token-keyword">await</span> video.download(configuration=config)
+<span class="token-builtin">print</span>(report.status)       <span class="token-comment"># "completed", "failed", or "cancelled"</span>
+<span class="token-builtin">print</span>(report.downloaded)    <span class="token-comment"># Segments downloaded</span>
+<span class="token-builtin">print</span>(report.total)         <span class="token-comment"># Total segments</span></code></pre>
+    </div>
+
+    <h3>DownloadConfigHLS — Full Options</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>quality</code></td><td><code>str | int</code></td><td>—</td><td><strong>Required.</strong> "best", "half", "worst", or pixel height (720, 1080, etc.)</td></tr>
+                <tr><td><code>path</code></td><td><code>str</code></td><td><code>"./"</code></td><td>Output directory or exact file path</td></tr>
+                <tr><td><code>no_title</code></td><td><code>bool</code></td><td><code>False</code></td><td>Skip auto-appending video title to filename</td></tr>
+                <tr><td><code>callback</code></td><td><code>(int, int) → None</code></td><td><code>None</code></td><td>Progress callback <code>(downloaded, total)</code>. Falls back to text progress bar.</td></tr>
+                <tr><td><code>stop_event</code></td><td><code>asyncio.Event</code></td><td><code>None</code></td><td>Set this event to cancel the download</td></tr>
+                <tr><td><code>remux</code></td><td><code>bool</code></td><td><code>False</code></td><td>Remux TS → MP4 using FFmpeg</td></tr>
+                <tr><td><code>metadata</code></td><td><code>Any | dict | None</code></td><td><code>None</code></td><td>Optional <code>Video</code> object or metadata dict written into the MP4 container during remuxing</td></tr>
+                <tr><td><code>thumbnail</code></td><td><code>bytes | str | Path | None</code></td><td><code>None</code></td><td>Optional cover-art image bytes or path embedded during remuxing</td></tr>
+                <tr><td><code>metadata_written</code></td><td><code>bool</code></td><td><code>False</code></td><td>Output flag set to <code>True</code> when single-pass metadata/cover tagging succeeded</td></tr>
+                <tr><td><code>start_segment</code></td><td><code>int</code></td><td><code>0</code></td><td>Skip first N segments</td></tr>
+                <tr><td><code>segment_state_path</code></td><td><code>str | None</code></td><td><code>None</code></td><td>Path for resume state JSON file</td></tr>
+                <tr><td><code>segment_dir</code></td><td><code>str | None</code></td><td><code>None</code></td><td>Directory for individual segment files</td></tr>
+                <tr><td><code>return_report</code></td><td><code>bool</code></td><td><code>False</code></td><td>Return <code>DownloadReport</code> instead of <code>bool</code></td></tr>
+                <tr><td><code>cleanup_on_stop</code></td><td><code>bool</code></td><td><code>True</code></td><td>Delete temp files when cancelled</td></tr>
+                <tr><td><code>keep_segment_dir</code></td><td><code>bool</code></td><td><code>False</code></td><td>Keep segment files after completion</td></tr>
+                <tr><td><code>ios_support</code></td><td><code>bool</code></td><td><code>False</code></td><td>Restrict audio codec to AAC-only for iOS</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="pagination-section">
+    <span class="section-anchor" id="pagination"></span>
+    <h2><span class="section-icon">📄</span> Pagination & Iterators</h2>
+
+    <p>Methods like <code>search()</code>, <code>get_playlist()</code>, and <code>channel.videos()</code> return async generators that yield typed <code>ScrapeResult[Video]</code> values. Use <code>succeeded</code> to branch safely or <code>unwrap()</code> to return the item and raise its terminal error on failure:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search(<span class="token-string">"query"</span>, pages=<span class="token-number">3</span>):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()
+        <span class="token-builtin">print</span>(video.title)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(result.stage, result.url, result.error)</code></pre>
+    </div>
+
+    <h3>ScrapeResult</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>stage</code></td><td><code>ScrapeStage</code></td><td>Whether the result came from the page or item stage</td></tr>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video URL</td></tr>
+                <tr><td><code>page_index</code></td><td><code>int</code></td><td>Zero-based source page index</td></tr>
+                <tr><td><code>item_index</code></td><td><code>int | None</code></td><td>Zero-based item index, or <code>None</code> for a page failure</td></tr>
+                <tr><td><code>attempts</code></td><td><code>int</code></td><td>Number of attempts used by the yielding stage</td></tr>
+                <tr><td><code>item</code></td><td><code>Video | None</code></td><td>The populated video on success</td></tr>
+                <tr><td><code>error</code></td><td><code>ScrapeOperationError | None</code></td><td>The typed terminal page or item error on failure</td></tr>
+                <tr><td><code>succeeded</code></td><td><code>bool</code></td><td><code>True</code> when <code>error is None</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>IteratorConfig, bounded retries, and custom handlers</h3>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
+    <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorAction, ResultOrder, RetryPolicy, ScrapeErrorContext
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> IteratorConfig
+
+<span class="token-keyword">async def</span> handle_scrape_error(context: ScrapeErrorContext) -&gt; ErrorAction:
+    <span class="token-keyword">if</span> context.attempt &lt; context.max_attempts:
+        <span class="token-keyword">return</span> ErrorAction.RETRY
+    <span class="token-keyword">return</span> ErrorAction.YIELD
+
+retry = <span class="token-class">RetryPolicy</span>(
+    max_attempts=<span class="token-number">3</span>, base_delay=<span class="token-number">0.5</span>, multiplier=<span class="token-number">2.0</span>,
+    max_delay=<span class="token-number">4.0</span>, jitter=<span class="token-number">0.2</span>
+)
+iterator_config = <span class="token-class">IteratorConfig</span>(
+    max_page_concurrency=<span class="token-number">2</span>,
+    max_item_concurrency=<span class="token-number">8</span>,
+    max_pending_items=<span class="token-number">16</span>,
+    order=ResultOrder.ORIGINAL,
+    load_specific_sources=(<span class="token-string">"html"</span>,),
+    page_retry=retry,
+    item_retry=retry,
+    page_error_handler=handle_scrape_error,
+    item_error_handler=handle_scrape_error,
+)
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search(
+    <span class="token-string">"query"</span>, pages=<span class="token-number">3</span>, iterator_config=iterator_config
+):
+    <span class="token-keyword">if</span> result.succeeded:
+        <span class="token-builtin">print</span>(result.unwrap().title)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(result.stage, result.error)</code></pre>
+    </div>
+
+    <p>Authenticated account iterators also accept <code>iterator_config</code>; their required <code>POST</code> request is selected internally, so do not configure private transport fields.</p>
+
+    <p><code>ScrapeErrorContext</code> supplies <code>stage</code>, <code>url</code>, <code>error</code>, <code>attempt</code>, <code>max_attempts</code>, <code>page_index</code>, and <code>item_index</code>. A handler returns <code>ErrorAction.RETRY</code>, <code>RAISE</code>, <code>YIELD</code>, or <code>SKIP</code>.</p>
+
+    <div class="info-box note">
+        <div class="info-box-title">Independent page and item handlers</div>
+        <p>The core routes page-stage failures to <code>page_error_handler</code> and item-stage failures to <code>item_error_handler</code>. Assign the same callable to both fields only when both stages should use the same policy; otherwise configure either handler independently.</p>
+    </div>
+</div>
+
+<div class="section" id="error-handling-section">
+    <span class="section-anchor" id="error-handling"></span>
+    <h2><span class="section-icon">⚠️</span> Error Handling</h2>
+
+    <p>Source loaders translate request failures into exceptions from <code>xvideos_api.modules.errors</code>. Calls that load media expose ordinary loader failures through <code>base_api.MediaLoadError</code> (or <code>MediaLoadErrors</code> for several sources); inspect <code>original_error</code>/<code>errors</code> as shown. Operations outside media loading may still raise package or core exceptions directly.</p>
+
+    <p>Request and download failures are logged with the operation, target URL, and full original traceback. Translated exceptions retain the original error in <code>__cause__</code>. Download preparation failures (including metadata loading, quality selection, and output path setup) are also wrapped in <code>DownloadFailed</code>; inspect its cause when diagnosing a failure. The specific availability exceptions listed below remain supported. An explicit <code>DownloadCancelled</code> or <code>asyncio.CancelledError</code> propagates without being wrapped in <code>DownloadFailed</code>. Base downloader <code>False</code> and <code>DownloadReport</code> results remain supported; inspect the result as well as handling exceptions.</p>
+    <p>The common provider errors <code>NotFound</code>, <code>NetworkError</code>, <code>BotDetection</code>, <code>ProxyError</code>, <code>UnknownNetworkError</code>, and <code>DownloadFailed</code> are catchable through <code>base_api.modules.errors</code>. They derive from <code>ScraperException</code>, which now derives from <code>BaseScraperError</code>. Existing provider import paths remain valid.</p>
+    <p><code>NoLoginCookies</code> now derives from the shared <code>ScraperException</code>; its existing provider import and <code>msg</code> attribute remain available.</p>
+    <p>See <a href="../eaf_base_api/index.html#logging">Logging &amp; Cleanup</a> for application logging setup.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Exception</th><th>When Raised</th></tr></thead>
+            <tbody>
+                <tr><td><code>NotFound</code></td><td>Server returned HTTP 404</td></tr>
+                <tr><td><code>NetworkError</code></td><td>Request failed due to a network error, exhausted request retries, or a non-404 HTTPStatusError</td></tr>
+                <tr><td><code>BotDetection</code></td><td>Bot protection triggered</td></tr>
+                <tr><td><code>ProxyError</code></td><td>Invalid or failing proxy</td></tr>
+                <tr><td><code>UnknownNetworkError</code></td><td>Unexpected network errors</td></tr>
+                <tr><td><code>DownloadFailed</code></td><td>Download preparation or transfer failed; the video URL is included and __cause__ retains the original exception</td></tr>
+                <tr><td><code>NoLoginCookies</code></td><td>Account accessed without cookies set</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> MediaLoadError
+<span class="token-keyword">from</span> xvideos_api.modules.errors <span class="token-keyword">import</span> NotFound, BotDetection
+
+<span class="token-keyword">try</span>:
+    video = <span class="token-keyword">await</span> client.get_video(url)
+<span class="token-keyword">except</span> <span class="token-class">MediaLoadError</span> <span class="token-keyword">as</span> error:
+    <span class="token-keyword">if</span> isinstance(error.original_error, NotFound):
+        <span class="token-builtin">print</span>(<span class="token-string">"Video does not exist"</span>)
+    <span class="token-keyword">elif</span> isinstance(error.original_error, BotDetection):
+        <span class="token-builtin">print</span>(<span class="token-string">"Bot protection triggered — try a proxy"</span>)
+    <span class="token-keyword">else</span>:
+        <span class="token-keyword">raise</span></code></pre>
+    </div>
+</div>
+
+<!-- ================================================================
+     CHANGELOG
+     ================================================================ -->
+<div class="section" id="changelog-section">
+    <span class="section-anchor" id="changelog"></span>
+    <h2><span class="section-icon">📝</span> Changelog</h2>
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the profile feed's page totals for full scans. Search, playlists, and supported account libraries accept one-based offsets and a page count.</li>
+    </ul>
+
+    <h3>2.5.4 — 2026-11-14</h3>
+    <ul>
+        <li>Retain cast names and URLs and use the structured upload date when the page supplies one.</li>
+    </ul>
+
+<h3>2.5.3 — 2026-10-27</h3>
+<ul>
+<li>Fix default search pagination and avoid double-encoding spaces in search terms.</li>
+<li>Return real thumbnails and clean titles from listings, and skip profile cards that are not videos.</li>
+<li>Decode HTML entities in profile JSON results.</li>
+<li>Support both property-style and method-style author and performer helpers.</li>
+<li>Bound collaborator loading so a missing profile does not abort the whole result.</li>
+<li>Handle empty channels and model URL aliases, and export Channel and Account.</li>
+</ul>
+<p><a href="https://github.com/EchterAlsFake/unofficial-api-for-xvideos/releases/tag/2.5.3">GitHub release and distribution files</a> · <a href="https://pypi.org/project/unofficial-api-for-xvideos/2.5.3/">PyPI 2.5.3</a></p>
+<p>Uses the published <code>eaf-base-api&gt;=4.2.5</code> dependency.</p>
+
+
+    <h3>2.5 — 2026-09-15</h3>
+    <ul>
+        <li><code>23dec61</code> / <code>bb96133</code> / <code>d03b382</code> — Adopted shared request and download error handling from <code>base_api.modules.provider</code> (requiring <code>eaf-base-api&gt;=4.2.0</code>). Failed downloads now raise <code>DownloadFailed</code> with complete diagnostic context. Modernized HTML scraping for <code>Video</code>, <code>Channel</code>, and <code>Pornstar</code> classes with layout anchors and resilient fallback selectors (JSON-LD, setVideoTitle, setThumbUrl, setVideoHLS, data-id, model links). Added comprehensive unit test suites for channel, pornstar, and video extraction.</li>
+    </ul>
+
+    <h3>2.5 — 2026-08-11</h3>
+    <ul>
+        <li><code>c1e34b3</code> / <code>f8ebcb3</code> — Added generic <code>ScrapeResult[Video]</code> typing and the PEP 561 <code>py.typed</code> marker, left iterator retry policies unset so they resolve from <code>RuntimeConfig</code>, and released 2.5.</li>
+    </ul>
+
+    <h3>2.4 — 2026-08-08</h3>
+    <ul>
+        <li><code>9a88d09</code> — Consolidated account, profile, search, and playlist iterator concurrency, ordering, source loading, retry, and error controls into <code>IteratorConfig</code>; authenticated account listings use their required <code>POST</code> transport internally.</li>
+    </ul>
+
+    <h3>2.4 migration — 2026-08-07</h3>
+    <ul>
+        <li><code>e39c5ec</code> — Migrated to the eaf_base_api v4 request and scraping model: <code>fetch_text()</code>/<code>request()</code>, structured exceptions, source-aware media loading, typed scrape streams/results, and bounded retries.</li>
+    </ul>
+</div>
+
+<hr>
+
+<div class="section" id="cli-section">
+    <span class="section-anchor" id="cli"></span>
+    <h2><span class="section-icon">💻</span> CLI Usage</h2>
+
+    <p>The CLI entry point configures console logging at INFO level. Caught per-URL failures include the URL and full traceback; the default log format shows the logger, file, line, and function. Library applications should configure logging once at startup.</p>
+
+    <p>XVideos API includes a command-line interface accessible via <code>xvideos_api</code> or <code>python -m xvideos_api</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-comment"># Download a single video</span>
+xvideos_api --download "https://www.xvideos.com/video..." --quality best --output ./video.mp4 --no-title True
+
+<span class="token-comment"># Download from a file of URLs</span>
+xvideos_api --file urls.txt --quality 720 --output ./downloads/ --no-title False</code></pre>
+    </div>
+
+    <h3>CLI Options</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>--download URL</code></td><td>Video URL to download</td></tr>
+                <tr><td><code>--file PATH</code></td><td>Text file with URLs (one per line)</td></tr>
+                <tr><td><code>--quality</code></td><td>Video quality: <code>best</code>, <code>half</code>, <code>worst</code></td></tr>
+                <tr><td><code>--output</code></td><td>Output path (directory or file)</td></tr>
+                <tr><td><code>--no-title</code></td><td><code>True</code>/<code>False</code> — Skip auto-appending title</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="platforms-section">
+    <span class="section-anchor" id="platforms"></span>
+    <h2><span class="section-icon">🖥️</span> Supported Platforms</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Platform</th><th>Architecture</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Windows 11</td><td>x64</td><td>✅ Tested</td></tr>
+                <tr><td>macOS Sequoia</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Linux (Arch)</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Android 16</td><td>aarch64</td><td>✅ Tested</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box note">
+        <div class="info-box-title">Note</div>
+        HLS TS→MP4 remuxing requires <code>ffmpeg</code> (available on Termux via <code>pkg install ffmpeg</code>). If <code>ffmpeg</code> is not installed, use <code>remux=False</code> or allow automatic fallback to raw MPEG-TS output.
+    </div>
+</div>
+
+<!-- END:MAIN_CONTENT -->

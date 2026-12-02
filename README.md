@@ -1,38 +1,19 @@
-# What's this? 
-This repository serves as a public documentation of all my projects. This includes complex API / Python package documentation,
-and also code explanation and detailed information about the structure of other heavier projects. If you want to use any
-of my APIs or you want to contribute to other projects from me I would recommend you to read through it, because it could
-help you a lot.
+# Project documentation and public MCP service
 
-The thing I most hate is complex undocumented software.
+This repository contains the sources for [docs.echteralsfake.me](https://docs.echteralsfake.me) and the [public MCP endpoint](https://mcp.echteralsfake.me/mcp). The website serves static HTML. The MCP service answers documentation searches and reads Markdown from [the public corpus](docs/mcp-docs). Its [HTTP service](mcp_service/app.py) and [catalog implementation](mcp_service/catalog.py) show the available tools and how document paths are resolved.
 
-# Maintaining / Updating
-I will update the documentations and add more things from time to time.
-Maybe when I am in school and a subject unexpectedly got stand out.
+## Build and test
 
-> [!NOTE]
-> The `requirements.txt` file has dependencies, but you don't need them.
-> It's only for my IDE, so that it doesn't show me thousands of errors
-> in the READMEs. 
+From the repository root, build the website and run its tests with Python 3.14. Start the MCP service with the commands below.
 
+```sh
+python3.14 docs/build.py
+python3.14 -m unittest discover -s tests
+uv sync --project mcp_service --locked --python 3.14
+mcp_service/.venv/bin/python -m unittest discover -s mcp_service/tests
+mcp_service/.venv/bin/python -m uvicorn mcp_service.app:app --host 127.0.0.1 --port 8002 --no-access-log
+```
 
-# Documentation -> Projects
+Edit [page sources](docs/content), [shared templates](docs/template.html), or [assets](docs/assets) and serve the resulting `docs/dist/` directory. Python 3.14 and its standard library are sufficient for the site build. The older standalone [Porn Fetch guide](Porn_Fetch.md) and [API guides](Porn_APIs/) retain their original paths.
 
-### Main Projects
-- [Porn Fetch](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_Fetch.md)
-
-### APIs
-- [PHUB](ttps://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/PHUB.md)
-- [HQPorner API](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/HQPorner.md)
-- [xvideos API](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/XVideos.md)
-- [XNXX API](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/XNXX.md)
-- [missAV API](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/missAV.md)
-- [Spankbang](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/Spankbang.md)
-- [EPorner](https://github.com/EchterAlsFake/API_Docs/blob/master/Porn_APIs/EPorner.md)
-
-# Contributions / Issues
-I don't want you to write any docs for me. If you want to help, you can search for grammar issues and fix them.
-That would also be very helpful for me.
-
-If you need something documented more specifically, you can create
-an issue and ask about it. 
+The imported documentation and MCP implementation came from [Server at f94e8fd](https://github.com/EchterAlsFake/Server/tree/f94e8fd). Its [license](LICENSE.server) and bundled font notices accompany those files.

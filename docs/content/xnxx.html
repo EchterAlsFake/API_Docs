@@ -1,0 +1,745 @@
+<!-- ============================================================
+     XNXX API Documentation — Content File
+     ============================================================ -->
+
+<!-- META -->
+<!-- SLOT:TITLE = XNXX API -->
+<!-- SLOT:HERO_TITLE = XNXX API -->
+<!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for XNXX. Fetch videos, metadata, search with complex filters, and iterate over user uploads — all powered by the eaf_base_api networking engine. -->
+<!-- SLOT:VERSION = 3.0.0 -->
+<!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-xnxx -->
+<!-- SLOT:PYPI_PACKAGE = unofficial-api-for-xnxx -->
+
+<!-- SIDEBAR_NAV -->
+<!-- BEGIN:SIDEBAR_NAV -->
+<div class="nav-section-title">Getting Started</div>
+<a href="#installation" class="nav-link">Installation</a>
+<a href="#quickstart" class="nav-link">Quick Start</a>
+<a href="#configuration" class="nav-link">Configuration</a>
+
+<div class="nav-section-title">Core Objects</div>
+<div class="nav-collapsible">
+    <a href="#client" class="nav-link nav-link-parent">Client <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#client-get_video" class="nav-link nav-link-sub">get_video()</a>
+        <a href="#client-get_user" class="nav-link nav-link-sub">get_user()</a>
+        <a href="#client-search_videos" class="nav-link nav-link-sub">search_videos()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#video" class="nav-link nav-link-parent">Video <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#video-download" class="nav-link nav-link-sub">download()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#user" class="nav-link nav-link-parent">User <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#user-videos" class="nav-link nav-link-sub">videos()</a>
+    </div>
+</div>
+
+<div class="nav-section-title">Features</div>
+<a href="#searching" class="nav-link">Search &amp; Filtering</a>
+<a href="#downloading" class="nav-link">Downloading Options</a>
+<a href="#pagination" class="nav-link">Pagination &amp; Iterators</a>
+<a href="#error-handling" class="nav-link">Error Handling</a>
+
+<div class="nav-section-title">Extras</div>
+<a href="#cli" class="nav-link">CLI Usage</a>
+<a href="#changelog" class="nav-link">Changelog</a>
+<a href="#platforms" class="nav-link">Platforms</a>
+<!-- END:SIDEBAR_NAV -->
+
+<!-- MAIN_CONTENT -->
+<!-- BEGIN:MAIN_CONTENT -->
+
+<!-- ================================================================
+     DISCLAIMER & FEATURES
+     ================================================================ -->
+<div class="section" id="intro-section">
+    <div class="info-box warning" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.08); color: #fca5a5;">
+        <div class="info-box-title" style="color: #ef4444; font-size: 14px;">⚠️ Legal Disclaimer</div>
+        I maintain this independent project. It is not affiliated with, endorsed by, or sponsored by the supported website. Use only content and accounts you are entitled to access, and respect applicable laws, platform terms and third-party rights. The software does not grant rights to download or redistribute content. My statutory responsibilities and liability remain unaffected.
+    </div>
+
+    <div class="info-box success" style="margin-top: 24px;">
+        <div class="info-box-title" style="font-size: 14px;">💚 Support &amp; Commercial Licensing</div>
+        If you find this project helpful, please consider donating to support its continued development! <br><br>
+        
+        <div style="margin: 16px 0;">
+            <a href="https://nowpayments.io/donation/EchterAlsFake" class="btn-donate" target="_blank" rel="noreferrer noopener" style="border-bottom: none;">
+                <span style="font-size: 20px;">💎</span> Donate Crypto
+            </a>
+        </div>
+        
+        <strong>Other Options:</strong><br>
+        • <a href="https://paypal.me/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">PayPal</a><br>
+        • <a href="https://ko-fi.com/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">Ko-Fi</a><br><br>
+        
+        For extended features, enterprise integrations, or custom commercial licensing, please contact 
+        <a href="mailto:support@echteralsfake.me" style="color: #4ade80; font-weight: 600; text-decoration: underline;">support@echteralsfake.me</a>.
+    </div>
+
+    </div>
+
+<div class="section" id="installation-section">
+    <span class="section-anchor" id="installation"></span>
+    <h2><span class="section-icon">📦</span> Installation</h2>
+
+    <p>Install from PyPI using pip:</p>
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code>pip install unofficial-api-for-xnxx</code></pre>
+    </div>
+
+    <p>For <strong>TS→MP4 remuxing</strong> and metadata tagging support (recommended for HLS downloads with <code>remux=True</code>), ensure <code>ffmpeg</code> is installed on your system <code>PATH</code> (or set <code>RuntimeConfig.ffmpeg_path</code>).</p>
+
+    <div class="info-box note">
+        <div class="info-box-title">Note</div>
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
+    </div>
+
+<p>Release <strong>3.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
+</div>
+
+<div class="section" id="quickstart-section">
+    <span class="section-anchor" id="quickstart"></span>
+    <h2><span class="section-icon">🚀</span> Quick Start</h2>
+
+    <p>Every method in this API is <strong>asynchronous</strong>. You need to run your code inside an <code>async</code> function:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">import</span> asyncio
+<span class="token-keyword">from</span> xnxx_api <span class="token-keyword">import</span> Client
+
+<span class="token-keyword">async def</span> <span class="token-function">main</span>():
+    client = <span class="token-class">Client</span>()
+
+    <span class="token-comment"># Fetch a video</span>
+    video = <span class="token-keyword">await</span> client.get_video(<span class="token-string">"https://www.xnxx.com/video-..."</span>)
+
+    <span class="token-comment"># Access metadata</span>
+    <span class="token-builtin">print</span>(video.title)
+    <span class="token-builtin">print</span>(video.length)
+    <span class="token-builtin">print</span>(video.views)
+
+    <span class="token-comment"># Download the video</span>
+    <span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> DownloadConfigHLS
+    config = <span class="token-class">DownloadConfigHLS</span>(quality=<span class="token-string">"best"</span>, path=<span class="token-string">"./downloads"</span>)
+    <span class="token-keyword">await</span> video.download(configuration=config)
+
+asyncio.run(main())</code></pre>
+    </div>
+</div>
+
+<div class="section" id="configuration-section">
+    <span class="section-anchor" id="configuration"></span>
+    <h2><span class="section-icon">⚙️</span> Configuration</h2>
+
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code>. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through a custom <code>BaseCore</code>.</p>
+    <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> RuntimeConfig
+<span class="token-keyword">from</span> xnxx_api <span class="token-keyword">import</span> Client
+
+my_config = <span class="token-class">RuntimeConfig</span>()
+my_config.proxy = <span class="token-string">"socks5://127.0.0.1:9050"</span>
+my_config.request_attempts = <span class="token-number">3</span>
+
+core = <span class="token-class">BaseCore</span>(configuration=my_config)
+client = <span class="token-class">Client</span>(core=core)</code></pre>
+    </div>
+</div>
+
+<hr>
+
+<!-- ================================================================
+     CLIENT
+     ================================================================ -->
+<div class="section" id="client-section">
+    <span class="section-anchor" id="client"></span>
+    <h2><span class="section-icon">🔌</span> Client</h2>
+
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile tab/page suffixes are removed before listing requests while preserving the host and profile slug. Profile AJAX responses are parsed as JSON; canonical video links use the returned <code>eid</code> and slug rather than tracking IDs. <code>videos(pages=0)</code> iterates all known pages. View-count extraction supports localized labels.</p>
+    <p>The <code>Client</code> class is the entry point for all API requests. It initializes and manages sessions to retrieve videos, fetch user data, and execute paginated search queries.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> xnxx_api <span class="token-keyword">import</span> Client
+<span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+
+client = <span class="token-class">Client</span>()
+
+<span class="token-comment"># Or initialize with custom core config</span>
+client_custom = <span class="token-class">Client</span>(core=<span class="token-class">BaseCore</span>())</code></pre>
+    </div>
+
+    <h3>Constructor Parameters</h3>
+    <ul class="param-list">
+        <li class="param-item"><span class="param-name">core</span> <span class="param-type">BaseCore</span> <span class="param-desc">— Networking core instance (default: <code>BaseCore()</code>)</span></li>
+    </ul>
+
+    <h3>Methods</h3>
+
+    <!-- get_video -->
+    <span class="section-anchor" id="client-get_video"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Video <code>get_video()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a video page and returns a populated <code>Video</code> object. Extracts inline JSON metadata and master HLS playlist files.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_video(
+    url,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Video</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The full XNXX video URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), fetches and parses the HTML page for metadata</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Video</span>
+    </div>
+
+    <!-- get_user -->
+    <span class="section-anchor" id="client-get_user"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch User <code>get_user()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a user profile page and returns a populated <code>User</code> object. Simultaneously requests the profile page and the initial video JSON listing page to fetch totals.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_user(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; User</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The full XNXX user profile URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), parses HTML pages</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ User</span>
+    </div>
+
+    <!-- search_videos -->
+    <span class="section-anchor" id="client-search_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Search Videos <code>search_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Searches for videos matching the query text. Supports filtering by search mode, duration range, upload date, and resolution quality. Yields results paginated. See <a href="#searching">Search &amp; Filtering</a>.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search_videos(
+    query: <span class="token-builtin">str</span>,
+    pages: int | Literal[&quot;all&quot;] = 1,
+    mode: Mode | <span class="token-builtin">str</span> = '',
+    upload_time: UploadTime | <span class="token-builtin">str</span> = '',
+    length: Length | <span class="token-builtin">str</span> = '',
+    searching_quality: SearchingQuality | <span class="token-builtin">str</span> = '',
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search keywords</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">mode</span> <span class="param-type">Mode | str</span> <span class="param-desc">— Sort mode (e.g. <code>Mode.hits</code>, <code>Mode.random</code>)</span></li>
+            <li class="param-item"><span class="param-name">upload_time</span> <span class="param-type">UploadTime | str</span> <span class="param-desc">— Upload age filter (e.g. <code>UploadTime.month</code>)</span></li>
+            <li class="param-item"><span class="param-name">length</span> <span class="param-type">Length | str</span> <span class="param-desc">— Video duration category (e.g. <code>Length.X_10min_plus</code>)</span></li>
+            <li class="param-item"><span class="param-name">searching_quality</span> <span class="param-type">SearchingQuality | str</span> <span class="param-desc">— Video quality category (e.g. <code>SearchingQuality.X_1080p_plus</code>)</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads the <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Search terms are encoded as a single path segment. Slashes and hashes in a query do not become path separators or URL fragments.</p>
+</div>
+
+<!-- ================================================================
+     VIDEO
+     ================================================================ -->
+<div class="section" id="video-section">
+    <span class="section-anchor" id="video"></span>
+    <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><code>publish_date</code> uses the structured <code>uploadDate</code> when present. <code>publish_date_source</code> identifies that field. Page comments do not supply a publication date.</p>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with parsed metadata and HLS download streams.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video page URL</td></tr>
+                <tr><td><code>title</code></td><td><code>str | None</code></td><td>Video title</td></tr>
+                <tr><td><code>description</code></td><td><code>str | None</code></td><td>Video description metadata</td></tr>
+                <tr><td><code>thumbnail</code></td><td><code>str | None</code></td><td>Thumbnail cover image URL</td></tr>
+                <tr><td><code>publish_date</code></td><td><code>str | None</code></td><td>Upload / publish date string</td></tr>
+                <tr><td><code>length</code></td><td><code>str | None</code></td><td>Duration string (e.g. <code>PT15M42S</code>)</td></tr>
+                <tr><td><code>m3u8_base_url</code></td><td><code>str | None</code></td><td>Master HLS stream playlist URL</td></tr>
+                <tr><td><code>views</code></td><td><code>str | None</code></td><td>Total view count</td></tr>
+                <tr><td><code>author</code></td><td><code>str | None</code></td><td>Uploader name shown on the video page</td></tr>
+                <tr><td><code>tags</code></td><td><code>list[str] | None</code></td><td>Keyword tags linked from the video page</td></tr>
+                <tr style="border-top: 1px solid var(--border-color);"><td colspan="3" style="font-weight: 600; padding-top: 12px;">Scraper Iterator Fallback Attributes</td></tr>
+                <tr><td><code>video_id</code></td><td><code>str | None</code></td><td>Numeric video identifier</td></tr>
+                <tr><td><code>video_eid</code></td><td><code>str | None</code></td><td>External unique string ID</td></tr>
+                <tr><td><code>preview_video_url</code></td><td><code>str | None</code></td><td>Direct URL to the short trailer / preview video clip</td></tr>
+                <tr><td><code>rating</code></td><td><code>str | None</code></td><td>Upvote percentage or ranking score</td></tr>
+                <tr><td><code>max_quality</code></td><td><code>str | None</code></td><td>Maximum resolution tag badge</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- download -->
+    <span class="section-anchor" id="video-download"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Download Video <code>download()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Downloads the video via HLS streaming. Appends the video title to the output path unless <code>no_title=True</code> on the config. Ordinary failures raise <code>DownloadFailed</code> with full diagnostic context and chained cause.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> video.download(
+    configuration: DownloadConfigHLS
+) -&gt; <span class="token-builtin">bool</span> | DownloadReport</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigHLS</span> <span class="param-desc">— HLS download options. See <a href="#downloading">Downloading Options</a>.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ bool | DownloadReport</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>JSON-LD video metadata can be an object, an array or part of an <code>@graph</code>. The extractor searches for the video object rather than assuming the first value is a dictionary.</p>
+</div>
+
+<!-- ================================================================
+     USER
+     ================================================================ -->
+<div class="section" id="user-section">
+    <span class="section-anchor" id="user"></span>
+    <h2><span class="section-icon">🧑</span> User</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents an XNXX user profile containing upload statistics and video iterations.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The user profile URL</td></tr>
+                <tr><td><code>total_videos_count</code></td><td><code>int | None</code></td><td>Total uploaded videos</td></tr>
+                <tr><td><code>total_pages_count</code></td><td><code>int | None</code></td><td>Total number of paginated video list pages</td></tr>
+                <tr><td><code>total_videos_views</code></td><td><code>str | None</code></td><td>Total views across all uploads</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- videos -->
+    <span class="section-anchor" id="user-videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Uploaded Videos <code>videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Asynchronously iterates over videos uploaded by the user, navigating page-by-page.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> user.videos(
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Empty profiles with zero or missing per-page counts are handled without division by zero. Closing a profile generator closes its inner scraper immediately.</p>
+</div>
+
+<hr>
+
+<!-- ================================================================
+     SEARCH & FILTERING
+     ================================================================ -->
+<div class="section" id="searching-section">
+    <span class="section-anchor" id="searching"></span>
+    <h2><span class="section-icon">🔍</span> Search &amp; Filtering</h2>
+
+    <p>XNXX video searches use customized StrEnums for constructing query filters. Import them from <code>xnxx_api.modules.search_filters</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> xnxx_api.modules.search_filters <span class="token-keyword">import</span> Length, UploadTime, SearchingQuality, Mode
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search_videos(
+    query=<span class="token-string">"college"</span>,
+    pages=<span class="token-number">3</span>,
+    mode=Mode.hits,
+    length=Length.X_10min_plus,
+    searching_quality=SearchingQuality.X_1080p_plus,
+    upload_time=UploadTime.month
+):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()
+        <span class="token-builtin">print</span>(video.title)</code></pre>
+    </div>
+
+    <h3>Filter Options</h3>
+
+    <h4>Sort Mode (<code>Mode</code>)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Member</th><th>Path Suffix</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>Mode.default</code></td><td><code>""</code></td><td>Standard relevant sort</td></tr>
+                <tr><td><code>Mode.hits</code></td><td><code>"/hits"</code></td><td>Sort by total hits / views</td></tr>
+                <tr><td><code>Mode.random</code></td><td><code>"/random"</code></td><td>Randomized ordering</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Duration Length (<code>Length</code>)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Member</th><th>Path Suffix</th><th>Range</th></tr></thead>
+            <tbody>
+                <tr><td><code>Length.X_0_10min</code></td><td><code>"/0-10min"</code></td><td>Under 10 minutes</td></tr>
+                <tr><td><code>Length.X_10min_plus</code></td><td><code>"/10min+"</code></td><td>10 minutes and longer</td></tr>
+                <tr><td><code>Length.X_10_20min</code></td><td><code>"/10-20min"</code></td><td>Between 10 and 20 minutes</td></tr>
+                <tr><td><code>Length.X_20min_plus</code></td><td><code>"/20min+"</code></td><td>20 minutes and longer</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Upload Time Age (<code>UploadTime</code>)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Member</th><th>Path Suffix</th><th>Timeline</th></tr></thead>
+            <tbody>
+                <tr><td><code>UploadTime.month</code></td><td><code>"/month"</code></td><td>Uploaded within this month</td></tr>
+                <tr><td><code>UploadTime.year</code></td><td><code>"/year"</code></td><td>Uploaded within this year</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Quality Class (<code>SearchingQuality</code>)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Member</th><th>Path Suffix</th><th>Target Quality</th></tr></thead>
+            <tbody>
+                <tr><td><code>SearchingQuality.X_720p</code></td><td><code>"/hd-only"</code></td><td>HD resolutions (720p)</td></tr>
+                <tr><td><code>SearchingQuality.X_1080p_plus</code></td><td><code>"/fullhd"</code></td><td>Full HD &amp; UHD (1080p and higher)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================================================================
+     DOWNLOADING OPTIONS
+     ================================================================ -->
+<div class="section" id="downloading-section">
+    <span class="section-anchor" id="downloading"></span>
+    <h2><span class="section-icon">⬇️</span> Downloading Options</h2>
+
+    <p>XNXX video downloads are HLS-only. Configure stream downloads via <code>DownloadConfigHLS</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> DownloadConfigHLS
+
+config = <span class="token-class">DownloadConfigHLS</span>(
+    quality=<span class="token-string">"best"</span>,            <span class="token-comment"># "best", "half", "worst", or height int</span>
+    path=<span class="token-string">"./downloads"</span>,        <span class="token-comment"># Destination path</span>
+    no_title=<span class="token-keyword">False</span>,            <span class="token-comment"># If False, automatically appends title + ".mp4"</span>
+)
+
+success = <span class="token-keyword">await</span> video.download(configuration=config)</code></pre>
+    </div>
+
+    <p>For full details on download options and setup configurations, see the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a>.</p>
+</div>
+
+<!-- ================================================================
+     PAGINATION & ITERATORS
+     ================================================================ -->
+<div class="section" id="pagination-section">
+    <span class="section-anchor" id="pagination"></span>
+    <h2><span class="section-icon">📄</span> Pagination &amp; Iterators</h2>
+
+    <p>Page scraper lists (<code>client.search_videos()</code> and <code>user.videos()</code>) yield typed <code>ScrapeResult[Video]</code> values. Use <code>succeeded</code> to branch safely or <code>unwrap()</code> to return the item and raise its terminal error on failure:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search_videos(<span class="token-string">"amateur"</span>, pages=<span class="token-number">2</span>):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()
+        <span class="token-builtin">print</span>(video.title, video.url)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(result.stage, result.url, result.error)</code></pre>
+    </div>
+
+    <h3>ScrapeResult Properties</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>stage</code></td><td><code>ScrapeStage</code></td><td>Whether the result came from the page or item stage</td></tr>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video item page URL</td></tr>
+                <tr><td><code>page_index</code></td><td><code>int</code></td><td>Zero-based source page index</td></tr>
+                <tr><td><code>item_index</code></td><td><code>int | None</code></td><td>Zero-based item index, or <code>None</code> for a page failure</td></tr>
+                <tr><td><code>attempts</code></td><td><code>int</code></td><td>Number of attempts used by the yielding stage</td></tr>
+                <tr><td><code>item</code></td><td><code>Video | None</code></td><td>Populated video on success</td></tr>
+                <tr><td><code>error</code></td><td><code>ScrapeOperationError | None</code></td><td>Typed terminal page or item error on failure</td></tr>
+                <tr><td><code>succeeded</code></td><td><code>bool</code></td><td><code>True</code> when <code>error is None</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>IteratorConfig, bounded retries, and custom handlers</h3>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Results need the <code>html</code> source for eager population.</p>
+    <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorAction, RetryPolicy, ScrapeErrorContext
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> IteratorConfig
+
+<span class="token-keyword">async def</span> handle_scrape_error(context: ScrapeErrorContext) -&gt; ErrorAction:
+    <span class="token-keyword">if</span> context.attempt &lt; context.max_attempts:
+        <span class="token-keyword">return</span> ErrorAction.RETRY
+    <span class="token-keyword">return</span> ErrorAction.YIELD
+
+retry = <span class="token-class">RetryPolicy</span>(
+    max_attempts=<span class="token-number">3</span>, base_delay=<span class="token-number">0.5</span>, multiplier=<span class="token-number">2.0</span>,
+    max_delay=<span class="token-number">4.0</span>, jitter=<span class="token-number">0.2</span>
+)
+iterator_config = <span class="token-class">IteratorConfig</span>(
+    max_page_concurrency=<span class="token-number">2</span>,
+    max_item_concurrency=<span class="token-number">8</span>,
+    max_pending_items=<span class="token-number">16</span>,
+    load_specific_sources=(<span class="token-string">"html"</span>,),
+    page_retry=retry,
+    item_retry=retry,
+    page_error_handler=handle_scrape_error,
+    item_error_handler=handle_scrape_error,
+)
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search_videos(
+    <span class="token-string">"amateur"</span>, pages=<span class="token-number">2</span>, iterator_config=iterator_config
+):
+    <span class="token-keyword">if</span> result.succeeded:
+        <span class="token-builtin">print</span>(result.unwrap().title)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(result.stage, result.error)</code></pre>
+    </div>
+
+    <p><code>ScrapeErrorContext</code> supplies <code>stage</code>, <code>url</code>, <code>error</code>, <code>attempt</code>, <code>max_attempts</code>, <code>page_index</code>, and <code>item_index</code>. A handler returns <code>ErrorAction.RETRY</code>, <code>RAISE</code>, <code>YIELD</code>, or <code>SKIP</code>.</p>
+
+    <div class="info-box note">
+        <div class="info-box-title">Independent page and item handlers</div>
+        <p>The core routes page-stage failures to <code>page_error_handler</code> and item-stage failures to <code>item_error_handler</code>. Assign the same callable to both fields only when both stages should use the same policy; otherwise configure either handler independently.</p>
+    </div>
+</div>
+
+<!-- ================================================================
+     ERROR HANDLING
+     ================================================================ -->
+<div class="section" id="error-handling-section">
+    <span class="section-anchor" id="error-handling"></span>
+    <h2><span class="section-icon">⚠️</span> Error Handling</h2>
+
+    <p>Source loaders translate request failures into exceptions from <code>xnxx_api.modules.errors</code>. Calls that load media expose ordinary loader failures through <code>base_api.MediaLoadError</code> (or <code>MediaLoadErrors</code> for several sources); inspect <code>original_error</code>/<code>errors</code> as shown. Operations outside media loading may still raise package or core exceptions directly.</p>
+
+    <p>Request and download failures are logged with the operation, target URL, and full original traceback. Translated exceptions retain the original error in <code>__cause__</code>. Download preparation failures (including metadata loading, quality selection, and output path setup) are also wrapped in <code>DownloadFailed</code>; inspect its cause when diagnosing a failure. The specific availability exceptions listed below remain supported. An explicit <code>DownloadCancelled</code> or <code>asyncio.CancelledError</code> propagates without being wrapped in <code>DownloadFailed</code>. Base downloader <code>False</code> and <code>DownloadReport</code> results remain supported; inspect the result as well as handling exceptions.</p>
+    <p>The common provider errors <code>NotFound</code>, <code>NetworkError</code>, <code>BotDetection</code>, <code>ProxyError</code>, <code>UnknownNetworkError</code>, and <code>DownloadFailed</code> are catchable through <code>base_api.modules.errors</code>. They derive from <code>ScraperException</code>, which now derives from <code>BaseScraperError</code>. Existing provider import paths remain valid.</p>
+    <p><code>RegionBlocked</code> now derives from the shared <code>ScraperException</code>; its existing provider import and <code>msg</code> attribute remain available.</p>
+    <p>See <a href="../eaf_base_api/index.html#logging">Logging &amp; Cleanup</a> for application logging setup.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Exception</th><th>Trigger Cause</th></tr></thead>
+            <tbody>
+                <tr><td><code>NotFound</code></td><td>Server returned HTTP 404</td></tr>
+                <tr><td><code>RegionBlocked</code></td><td>The base request raised AccessDeniedError (for example, HTTP 401 or 403). This does not by itself prove a geographic restriction.</td></tr>
+                <tr><td><code>NetworkError</code></td><td>Request failed due to a network error, exhausted request retries, or a non-404 HTTPStatusError</td></tr>
+                <tr><td><code>BotDetection</code></td><td>Bot-protection challenge block detected</td></tr>
+                <tr><td><code>ProxyError</code></td><td>Proxy connection failed</td></tr>
+                <tr><td><code>UnknownNetworkError</code></td><td>Unexpected network errors</td></tr>
+                <tr><td><code>DownloadFailed</code></td><td>Download preparation or transfer failed; the video URL is included and __cause__ retains the original exception</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> MediaLoadError
+<span class="token-keyword">from</span> xnxx_api.modules.errors <span class="token-keyword">import</span> RegionBlocked
+
+<span class="token-keyword">try</span>:
+    video = <span class="token-keyword">await</span> client.get_video(url)
+<span class="token-keyword">except</span> <span class="token-class">MediaLoadError</span> <span class="token-keyword">as</span> error:
+    <span class="token-keyword">if</span> isinstance(error.original_error, RegionBlocked):
+        <span class="token-builtin">print</span>(<span class="token-string">"Access to this URL was denied; inspect the original error."</span>)
+    <span class="token-keyword">else</span>:
+        <span class="token-keyword">raise</span></code></pre>
+    </div>
+</div>
+
+<hr>
+
+<!-- ================================================================
+     CLI USAGE
+     ================================================================ -->
+<div class="section" id="cli-section">
+    <span class="section-anchor" id="cli"></span>
+    <h2><span class="section-icon">💻</span> CLI Usage</h2>
+
+    <p>The CLI entry point configures console logging at INFO level. Caught per-URL failures include the URL and full traceback; the default log format shows the logger, file, line, and function. Library applications should configure logging once at startup.</p>
+
+    <p>The XNXX API package includes a CLI tool executable directly from the terminal via <code>xnxx_api</code> or <code>python -m xnxx_api</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-comment"># Download a single video to target folder</span>
+xnxx_api --download "https://www.xnxx.com/video-..." --quality best --output ./downloads --no-title False
+
+<span class="token-comment"># Batch download URLs from a line-separated text file</span>
+xnxx_api --file file_list.txt --quality best --output ./downloads --no-title False</code></pre>
+    </div>
+
+    <h3>CLI Parameters</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>--download URL</code></td><td>Download video from the specified XNXX URL</td></tr>
+                <tr><td><code>--file PATH</code></td><td>Read URLs from a text file (separated by newlines) and download them</td></tr>
+                <tr><td><code>--quality QUALITY</code></td><td><strong>Required.</strong> Set video download quality: <code>best</code>, <code>half</code>, <code>worst</code></td></tr>
+                <tr><td><code>--output DIR</code></td><td><strong>Required.</strong> Destination file or directory path</td></tr>
+                <tr><td><code>--no-title True/False</code></td><td><strong>Required.</strong> Skip auto-appending video title to output filename (set to <code>True</code> if output path includes target filename)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================================================================
+     CHANGELOG
+     ================================================================ -->
+<div class="section" id="changelog-section">
+    <span class="section-anchor" id="changelog"></span>
+    <h2><span class="section-icon">📝</span> Changelog</h2>
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use one-based offsets for search and profile videos. Use the profile feed's page size and count to find the last page.</li>
+    </ul>
+
+    <h3>2.4.5 — 2026-11-14</h3>
+    <ul>
+        <li>Use structured upload dates when present and leave the date empty when the page only supplies a comment timestamp.</li>
+    </ul>
+
+<h3>2.4.4 — 2026-10-27</h3>
+<ul>
+<li>Encode search terms as one path segment, including literal slashes and hashes.</li>
+<li>Read video metadata from JSON-LD arrays and graph objects.</li>
+<li>Handle empty profiles without dividing by zero and close profile scrapers when iteration stops early.</li>
+<li>Close CLI sessions and report unsuccessful downloads as errors.</li>
+</ul>
+<p><a href="https://github.com/EchterAlsFake/unofficial-api-for-xnxx/releases/tag/2.4.4">GitHub release and distribution files</a> · <a href="https://pypi.org/project/unofficial-api-for-xnxx/2.4.4/">PyPI 2.4.4</a></p>
+<p>Uses the published <code>eaf-base-api&gt;=4.2.5</code> dependency.</p>
+
+
+    <h3>2.4.1 — 2026-09-15</h3>
+    <ul>
+        <li><code>6857235</code> / <code>0ee8040</code> — Adopted shared request and download error handling with <code>base_api.modules.provider</code> (requiring <code>eaf-base-api&gt;=4.2.0</code>). Failed downloads now raise <code>DownloadFailed</code> with complete context. Added layout anchor validations to detect page structure changes. Implemented robust fallback parsing for ld+json and HTML metadata (title, description, thumbnail, publish date, length, views, author, tags). Cleaned up log messages when paginating user videos.</li>
+    </ul>
+
+    <h3>2.4.1 — 2026-08-14</h3>
+    <ul>
+        <li><code>af53c16</code> — Added HTML-backed <code>Video.author</code> and <code>Video.tags</code> fields.</li>
+    </ul>
+
+    <h3>2.4 — 2026-08-11</h3>
+    <ul>
+        <li><code>1d57554</code> — Prefixed search-result links with <code>https://xnxx.com</code>, added generic <code>ScrapeResult[Video]</code> typing and the PEP 561 <code>py.typed</code> marker, left iterator retry policies unset so they resolve from <code>RuntimeConfig</code>, and released 2.4.</li>
+    </ul>
+
+    <h3>2.3 — 2026-08-08</h3>
+    <ul>
+        <li><code>45c4e90</code> — Consolidated <code>User.videos()</code> and <code>Client.search_videos()</code> pagination, concurrency, source loading, retry, ordering, and error controls into <code>IteratorConfig</code>.</li>
+    </ul>
+
+    <h3>2.3 migration — 2026-08-07</h3>
+    <ul>
+        <li><code>0bf61e5</code> — Migrated to the eaf_base_api v4 request and scraping model: <code>fetch_text()</code>/<code>request()</code>, structured exceptions, source-aware media loading, typed scrape streams/results, and bounded retries.</li>
+    </ul>
+</div>
+
+<!-- ================================================================
+     PLATFORMS
+     ================================================================ -->
+<div class="section" id="platforms-section">
+    <span class="section-anchor" id="platforms"></span>
+    <h2><span class="section-icon">🖥️</span> Supported Platforms</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Platform</th><th>Architecture</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Windows 11</td><td>x64</td><td>✅ Tested</td></tr>
+                <tr><td>macOS Sequoia</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Linux (Arch)</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Android 16</td><td>aarch64</td><td>✅ Tested</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- END:MAIN_CONTENT -->

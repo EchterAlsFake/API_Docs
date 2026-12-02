@@ -1,1 +1,5 @@
 uv.lock
+!mcp_service/uv.lock
+__pycache__/
+.venv/
+/docs/dist/

@@ -1,0 +1,685 @@
+<!-- ============================================================
+     XFreeHD API Documentation — Content File
+     ============================================================ -->
+
+<!-- META -->
+<!-- SLOT:TITLE = XFreeHD API -->
+<!-- SLOT:HERO_TITLE = XFreeHD API -->
+<!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for XFreeHD. Fetch video metadata, photo albums, execute search queries, and download media files directly from CDNs. Powered by the eaf_base_api networking engine. -->
+<!-- SLOT:VERSION = 2.0.1 -->
+<!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-xfreehd -->
+<!-- SLOT:PYPI_PACKAGE = unofficial-api-for-xfreehd -->
+
+<!-- SIDEBAR_NAV -->
+<!-- BEGIN:SIDEBAR_NAV -->
+<div class="nav-section-title">Getting Started</div>
+<a href="#installation" class="nav-link">Installation</a>
+<a href="#quickstart" class="nav-link">Quick Start</a>
+<a href="#configuration" class="nav-link">Configuration</a>
+
+<div class="nav-section-title">Core Objects</div>
+<div class="nav-collapsible">
+    <a href="#client" class="nav-link nav-link-parent">Client <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#client-close" class="nav-link nav-link-sub">close()</a>
+        <a href="#client-get_video" class="nav-link nav-link-sub">get_video()</a>
+        <a href="#client-get_album" class="nav-link nav-link-sub">get_album()</a>
+        <a href="#client-search" class="nav-link nav-link-sub">search()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#video" class="nav-link nav-link-parent">Video <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#video-video_qualities" class="nav-link nav-link-sub">video_qualities()</a>
+        <a href="#video-download" class="nav-link nav-link-sub">download()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#album" class="nav-link nav-link-parent">Album <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#album-get_images_by_page" class="nav-link nav-link-sub">get_images_by_page()</a>
+        <a href="#album-get_all_images" class="nav-link nav-link-sub">get_all_images()</a>
+    </div>
+</div>
+
+<div class="nav-section-title">Features</div>
+<a href="#downloading" class="nav-link">Downloading Options</a>
+<a href="#scraping-results" class="nav-link">Scraping Results</a>
+<a href="#error-handling" class="nav-link">Error Handling</a>
+
+<div class="nav-section-title">Extras</div>
+<a href="#changelog" class="nav-link">Changelog</a>
+<a href="#cli" class="nav-link">CLI Usage</a>
+<a href="#platforms" class="nav-link">Platforms</a>
+<!-- END:SIDEBAR_NAV -->
+
+<!-- MAIN_CONTENT -->
+<!-- BEGIN:MAIN_CONTENT -->
+
+<!-- ================================================================
+     DISCLAIMER & FEATURES
+     ================================================================ -->
+<div class="section" id="intro-section">
+    <div class="info-box warning" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.08); color: #fca5a5;">
+        <div class="info-box-title" style="color: #ef4444; font-size: 14px;">⚠️ Legal Disclaimer</div>
+        I maintain this independent project. It is not affiliated with, endorsed by, or sponsored by the supported website. Use only content and accounts you are entitled to access, and respect applicable laws, platform terms and third-party rights. The software does not grant rights to download or redistribute content. My statutory responsibilities and liability remain unaffected.
+    </div>
+
+    <div class="info-box success" style="margin-top: 24px;">
+        <div class="info-box-title" style="font-size: 14px;">💚 Support &amp; Commercial Licensing</div>
+        If you find this project helpful, please consider donating to support its continued development! <br><br>
+        
+        <div style="margin: 16px 0;">
+            <a href="https://nowpayments.io/donation/EchterAlsFake" class="btn-donate" target="_blank" rel="noreferrer noopener" style="border-bottom: none;">
+                <span style="font-size: 20px;">💎</span> Donate Crypto
+            </a>
+        </div>
+        
+        <strong>Other Options:</strong><br>
+         • <a href="https://paypal.me/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">PayPal</a><br>
+         • <a href="https://ko-fi.com/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">Ko-Fi</a><br><br>
+        
+        For extended features, enterprise integrations, or custom commercial licensing, please contact 
+        <a href="mailto:support@echteralsfake.me" style="color: #4ade80; font-weight: 600; text-decoration: underline;">support@echteralsfake.me</a>.
+    </div>
+
+    </div>
+
+<div class="section" id="installation-section">
+    <span class="section-anchor" id="installation"></span>
+    <h2><span class="section-icon">📦</span> Installation</h2>
+
+    <p>Install from PyPI using pip:</p>
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code>pip install unofficial-api-for-xfreehd</code></pre>
+    </div>
+
+    <div class="info-box note">
+        <div class="info-box-title">Note</div>
+        Requires <strong>Python ≥ 3.12</strong> and <code>eaf-base-api&gt;=4.3.0</code>. The compatible networking core is installed automatically.
+    </div>
+
+<p>Release <strong>2.0.1</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
+</div>
+
+<div class="section" id="quickstart-section">
+    <span class="section-anchor" id="quickstart"></span>
+    <h2><span class="section-icon">🚀</span> Quick Start</h2>
+
+    <p>All operations are asynchronous and should run within an <code>async</code> context:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">import</span> asyncio
+<span class="token-keyword">from</span> xfreehd_api <span class="token-keyword">import</span> Client
+<span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> DownloadConfigRAW
+
+<span class="token-keyword">async def</span> <span class="token-function">main</span>():
+    client = <span class="token-class">Client</span>()
+
+    <span class="token-comment"># Fetch a video</span>
+    video = <span class="token-keyword">await</span> client.get_video(<span class="token-string">"https://xfreehd.com/video/12345/example-video"</span>)
+
+    <span class="token-comment"># Access metadata</span>
+    <span class="token-builtin">print</span>(video.title)
+    <span class="token-builtin">print</span>(video.views)
+
+    <span class="token-comment"># Download video using RAW downloader (direct MP4)</span>
+    config = <span class="token-class">DownloadConfigRAW</span>(quality=<span class="token-string">"hd"</span>, path=<span class="token-string">"./downloads"</span>)
+    <span class="token-keyword">await</span> video.download(configuration=config)
+
+    <span class="token-comment"># Fetch an album and get image links</span>
+    album = <span class="token-keyword">await</span> client.get_album(<span class="token-string">"https://xfreehd.com/album/12345/example-album"</span>)
+    images = <span class="token-keyword">await</span> album.get_all_images()
+    <span class="token-builtin">print</span>(f<span class="token-string">"Found {len(images)} images in album."</span>)
+
+asyncio.run(main())</code></pre>
+    </div>
+</div>
+
+<div class="section" id="configuration-section">
+    <span class="section-anchor" id="configuration"></span>
+    <h2><span class="section-icon">⚙️</span> Configuration</h2>
+
+    <p>XFreeHD API uses <code>eaf_base_api</code> 4.x for networking. You can configure a proxy, timeouts, request attempts, limits, and HTTP parameters via a custom <code>BaseCore</code>.</p>
+    <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and <code>BaseCore</code>.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> RuntimeConfig
+<span class="token-keyword">from</span> xfreehd_api <span class="token-keyword">import</span> Client
+
+my_config = <span class="token-class">RuntimeConfig</span>()
+my_config.proxy = <span class="token-string">"socks5://127.0.0.1:9050"</span>
+my_config.request_attempts = <span class="token-number">4</span>
+
+core = <span class="token-class">BaseCore</span>(configuration=my_config)
+client = <span class="token-class">Client</span>(core=core)</code></pre>
+    </div>
+
+    <h3>IteratorConfig, retry policy, and custom scrape errors</h3>
+    <p>Iterator methods take one <code>iterator_config</code> object. Keep <code>load_specific_sources=("html",)</code> when replacing XFreeHD's defaults so full <code>Video</code> metadata is loaded.</p>
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorAction, ErrorMode, ResultOrder, RetryPolicy, ScrapeErrorContext
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> IteratorConfig
+
+<span class="token-keyword">async def</span> <span class="token-function">handle_scrape_error</span>(context: ScrapeErrorContext) -&gt; ErrorAction:
+    <span class="token-builtin">print</span>(context.stage, context.url, context.error, context.attempt)
+    <span class="token-keyword">return</span> ErrorAction.RETRY
+
+retry = <span class="token-class">RetryPolicy</span>(
+    max_attempts=<span class="token-number">3</span>, base_delay=<span class="token-number">0.5</span>, multiplier=<span class="token-number">2</span>, max_delay=<span class="token-number">8</span>, jitter=<span class="token-number">0.25</span>
+)
+iterator_config = <span class="token-class">IteratorConfig</span>(
+    max_page_concurrency=<span class="token-number">2</span>,
+    max_item_concurrency=<span class="token-number">5</span>,
+    order=ResultOrder.ORIGINAL,
+    load_specific_sources=(<span class="token-string">"html"</span>,),
+    page_retry=retry,
+    item_retry=retry,
+    page_error_mode=ErrorMode.SKIP,
+    item_error_mode=ErrorMode.YIELD,
+    page_error_handler=handle_scrape_error,
+    item_error_handler=handle_scrape_error,
+)
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search(<span class="token-string">"beach"</span>, iterator_config=iterator_config):
+    <span class="token-builtin">print</span>(result.unwrap().title <span class="token-keyword">if</span> result.succeeded <span class="token-keyword">else</span> result.error)</code></pre>
+    </div>
+    <p><code>max_attempts</code> includes the first attempt. <code>page_error_handler</code> and <code>item_error_handler</code> are routed independently. This example shares one callable because it intentionally applies the same retry decision to both stages; use separate callables when page and item policy differ.</p>
+</div>
+
+<hr>
+
+<!-- ================================================================
+     CLIENT
+     ================================================================ -->
+<div class="section" id="client-section">
+    <span class="section-anchor" id="client"></span>
+    <h2><span class="section-icon">🔌</span> Client</h2>
+
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Album pagination replaces an existing page query key and removes fragments while retaining other query parameters. An input that already contains <code>page</code> does not produce duplicate page parameters.</p>
+    <p>The main class to interact with the XFreeHD scraper ecosystem.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> xfreehd_api <span class="token-keyword">import</span> Client
+<span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+
+client = <span class="token-class">Client</span>()
+client_custom = <span class="token-class">Client</span>(core=<span class="token-class">BaseCore</span>())</code></pre>
+    </div>
+
+    <h3>Constructor Parameters</h3>
+    <ul class="param-list">
+        <li class="param-item"><span class="param-name">core</span> <span class="param-type">BaseCore</span> <span class="param-desc">— Networking core instance (default: <code>BaseCore()</code>)</span></li>
+    </ul>
+
+    <h3>Methods</h3>
+
+    <!-- get_video -->
+    <span class="section-anchor" id="client-get_video"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Video <code>get_video()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches metadata for a video URL and returns a populated <code>Video</code> object.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_video(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Video</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The XFreeHD video page URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), fetches and extracts metadata immediately</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Video</span>
+    </div>
+
+    <!-- get_album -->
+    <span class="section-anchor" id="client-get_album"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Album <code>get_album()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches photo album information and returns a populated <code>Album</code> object.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_album(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Album</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The XFreeHD photo album page URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), fetches and extracts metadata immediately</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Album</span>
+    </div>
+
+    <!-- search -->
+    <span class="section-anchor" id="client-search"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Search Videos <code>search()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Queries XFreeHD search and streams video results via an asynchronous generator.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search(
+    query: <span class="token-builtin">str</span>,
+    pages: int | Literal[&quot;all&quot;] = 1,
+    sort_by: <span class="token-builtin">str</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    time_frame: <span class="token-builtin">str</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search keywords</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Per-iterator concurrency, source loading, ordering, retry, error-mode, and custom-handler settings. The package default loads the <code>html</code> source.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+<span class="section-anchor" id="client-close"></span><div class="method-card"><div class="method-header-row"><h3 class="method-title"><code>close()</code></h3></div><div class="method-desc">Close the client’s HTTP core.</div><div class="method-signature"><span class="token-keyword">await</span> client.close()</div></div>
+
+<h3>Behavior and edge cases</h3>
+<p>Video and album lookup accepts bare IDs, relative paths and embed links. The client supports <code>async with Client() as client:</code> and an explicit <code>close()</code>. Search accepts optional sorting and time-frame arguments and encodes query values correctly.</p>
+</div>
+
+<!-- ================================================================
+     VIDEO
+     ================================================================ -->
+<div class="section" id="video-section">
+    <span class="section-anchor" id="video"></span>
+    <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with details extracted from player page HTML elements.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video page URL</td></tr>
+                <tr><td><code>title</code></td><td><code>str | None</code></td><td>Video title</td></tr>
+                <tr><td><code>likes</code></td><td><code>str | None</code></td><td>Number of likes</td></tr>
+                <tr><td><code>dislikes</code></td><td><code>str | None</code></td><td>Number of dislikes</td></tr>
+                <tr><td><code>publish_date</code></td><td><code>str | None</code></td><td>Publication / upload date string</td></tr>
+                <tr><td><code>views</code></td><td><code>str | None</code></td><td>Number of views</td></tr>
+                <tr><td><code>author</code></td><td><code>str | None</code></td><td>Username of the video uploader</td></tr>
+                <tr><td><code>author_thumbnail</code></td><td><code>str | None</code></td><td>Uploader avatar picture URL</td></tr>
+                <tr><td><code>author_url</code></td><td><code>str | None</code></td><td>Uploader channel profile URL</td></tr>
+                <tr><td><code>author_subscribers</code></td><td><code>str | None</code></td><td>Uploader subscriber count</td></tr>
+                <tr><td><code>thumbnail</code></td><td><code>str | None</code></td><td>Cover image thumbnail URL</td></tr>
+                <tr><td><code>length</code></td><td><code>str | None</code></td><td>Duration string (e.g. <code>12:34</code>)</td></tr>
+                <tr><td><code>categories</code></td><td><code>list[str] | None</code></td><td>List of category labels</td></tr>
+                <tr><td><code>tags</code></td><td><code>list[str] | None</code></td><td>List of video tags</td></tr>
+                <tr><td><code>cdn_urls</code></td><td><code>list[str] | None</code></td><td>Direct MP4 CDN paths (up to two qualities: SD, HD)</td></tr>
+                <tr><td><code>embed_url</code></td><td><code>str | None</code></td><td>Embeddable iframe player URL</td></tr>
+                <tr><td><code>rating</code></td><td><code>str | None</code></td><td>Ratings metadata loaded from HTML</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- video_qualities -->
+    <span class="section-anchor" id="video-video_qualities"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Video Qualities <code>video_qualities()</code></h3>
+        </div>
+        <div class="method-desc">Returns the quality tiers inferred from the number of CDN URLs: one URL maps to 480p and two map to 480p/720p. Other counts currently return an empty list.</div>
+        <div class="method-signature">video.video_qualities() -&gt; <span class="token-builtin">list</span>[<span class="token-builtin">int</span>]</div>
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[int]</span>
+    </div>
+
+    <!-- download -->
+    <span class="section-anchor" id="video-download"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Download Video <code>download()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Downloads the video directly from CDN server using <code>DownloadConfigRAW</code>. Supports <code>hd</code> and <code>sd</code> quality configuration.</div>
+        <p><code>Video.download()</code> returns <code>True</code> when the RAW downloader completes. On an exception it raises <code>DownloadFailed</code> with the video URL and original cause; it no longer returns an exception object. Replace checks such as <code>isinstance(result, DownloadFailed)</code> with <code>try</code>/<code>except DownloadFailed</code>.</p>
+        <div class="method-signature"><span class="token-keyword">await</span> video.download(
+    configuration: DownloadConfigRAW
+)</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigRAW</span> <span class="param-desc">— RAW download options. Set <code>quality="hd"</code> or <code>quality="sd"</code>. See <a href="#downloading">Downloading Options</a>.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ bool</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p><code>is_private: bool | None</code> reports private-page status when present. It does not grant access to private media. Available qualities are derived from the actual sources, and numeric/string quality aliases are supported.</p>
+</div>
+
+<!-- ================================================================
+     ALBUM
+     ================================================================ -->
+<div class="section" id="album-section">
+    <span class="section-anchor" id="album"></span>
+    <h2><span class="section-icon">🖼️</span> Album</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a picture gallery album with support for paginated photo fetching.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>Album page URL</td></tr>
+                <tr><td><code>title</code></td><td><code>str | None</code></td><td>Album title</td></tr>
+                <tr><td><code>total_pages_count</code></td><td><code>int | None</code></td><td>Calculated total pages in the album</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods</h3>
+
+    <!-- album-get_images_by_page -->
+    <span class="section-anchor" id="album-get_images_by_page"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Images by Page <code>get_images_by_page()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches direct photo image URLs for a specific album index page.</div>
+        <p><code>get_images_by_page(page)</code> returns an empty list when <code>page</code> exceeds the reported album page count.</p>
+        <div class="method-signature"><span class="token-keyword">await</span> album.get_images_by_page(
+    page: <span class="token-builtin">int</span> = 1
+) -&gt; <span class="token-builtin">list</span></div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">page</span> <span class="param-type">int</span> <span class="param-desc">— Page index (1-based, default: <code>1</code>)</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[str]</span>
+    </div>
+
+    <!-- album-get_all_images -->
+    <span class="section-anchor" id="album-get_all_images"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get All Images <code>get_all_images()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Collects image URLs in page order and removes duplicates. The default fetches the entire album.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> album.get_all_images(pages: int | Literal["all"] = "all", *, start_page: int = 1) -&gt; list[str]</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[str]</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Empty albums use safe metadata fallbacks. <code>get_images_by_page()</code> rejects page numbers below one before making a request.</p>
+</div>
+
+<!-- ================================================================
+     DOWNLOADING OPTIONS
+     ================================================================ -->
+<div class="section" id="downloading-section">
+    <span class="section-anchor" id="downloading"></span>
+    <h2><span class="section-icon">⬇️</span> Downloading Options</h2>
+
+    <p><code>Video.download()</code> returns <code>True</code> when the RAW downloader completes. On an exception it raises <code>DownloadFailed</code> with the video URL and original cause; it no longer returns an exception object. Replace checks such as <code>isinstance(result, DownloadFailed)</code> with <code>try</code>/<code>except DownloadFailed</code>.</p>
+
+    <p>XFreeHD video files are direct MP4 assets on CDNs. Configure downloads using <code>DownloadConfigRAW</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> DownloadConfigRAW
+
+config = <span class="token-class">DownloadConfigRAW</span>(
+    quality=<span class="token-string">"hd"</span>,             <span class="token-comment"># Set to "hd" for high quality, or "sd" for standard quality</span>
+    path=<span class="token-string">"./downloads"</span>,        <span class="token-comment"># Destination path</span>
+    no_title=<span class="token-keyword">False</span>,            <span class="token-comment"># If False, automatically appends title + ".mp4"</span>
+    allow_multipart=<span class="token-keyword">True</span>,      <span class="token-comment"># Enable parallel segmented downloads using range requests</span>
+    max_workers=<span class="token-number">5</span>              <span class="token-comment"># Concurrent download segment threads</span>
+)
+
+success = <span class="token-keyword">await</span> video.download(configuration=config)</code></pre>
+    </div>
+
+    <p>For full details on RAW download parameters, see the reference in <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a>.</p>
+</div>
+
+<!-- ================================================================
+     SCRAPING RESULTS
+     ================================================================ -->
+<div class="section" id="scraping-results-section">
+    <span class="section-anchor" id="scraping-results"></span>
+    <h2><span class="section-icon">📊</span> Scraping Results</h2>
+    <p>Paginated listings start at page one and fetch one source page by default. Use <code>pages="all"</code> for the remaining listing or <code>pages=2, start_page=3</code> to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for <code>pages</code> is <code>"all"</code>.</p>
+    <p>See <a href="../eaf_base_api/#pagination">PaginatedStream and its summary</a> for completion and errors.</p>
+    <p>Iterating methods like <code>client.search()</code> return async generators yielding <code>ScrapeResult</code> instances:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search(<span class="token-string">"beach"</span>, pages=<span class="token-number">2</span>):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()     <span class="token-comment"># The Video object</span>
+        <span class="token-builtin">print</span>(video.title)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(f<span class="token-string">"{result.stage} failed: {result.error}"</span>)</code></pre>
+    </div>
+
+    <h3>ScrapeResult Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>succeeded</code></td><td><code>bool</code></td><td>Whether the scraping task succeeded.</td></tr>
+                <tr><td><code>unwrap()</code></td><td><code>Video</code></td><td>Returns the parsed video, or raises the stored error.</td></tr>
+                <tr><td><code>item</code></td><td><code>Video | None</code></td><td>The parsed video when successful.</td></tr>
+                <tr><td><code>error</code></td><td><code>ScrapeOperationError | None</code></td><td>The typed page or item failure.</td></tr>
+                <tr><td><code>stage</code></td><td><code>ScrapeStage</code></td><td>The iterator stage: <code>PAGE</code> or <code>ITEM</code>.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================================================================
+     ERROR HANDLING
+     ================================================================ -->
+<div class="section" id="error-handling-section">
+    <span class="section-anchor" id="error-handling"></span>
+    <h2><span class="section-icon">⚠️</span> Error Handling</h2>
+
+    <p>Source loaders translate request failures into exceptions from <code>xfreehd_api.modules.errors</code>. Calls that load media expose ordinary loader failures through <code>base_api.MediaLoadError</code> (or <code>MediaLoadErrors</code> for several sources); inspect <code>original_error</code>/<code>errors</code> as shown. Operations outside media loading may still raise package or core exceptions directly.</p>
+
+    <p>Request and download failures are logged with the operation, target URL, and full original traceback. Translated exceptions retain the original error in <code>__cause__</code>. Download preparation failures (including metadata loading, quality selection, and output path setup) are also wrapped in <code>DownloadFailed</code>; inspect its cause when diagnosing a failure. The specific availability exceptions listed below remain supported. An explicit <code>DownloadCancelled</code> or <code>asyncio.CancelledError</code> propagates without being wrapped in <code>DownloadFailed</code>. Base downloader <code>False</code> and <code>DownloadReport</code> results remain supported; inspect the result as well as handling exceptions.</p>
+    <p>The common provider errors <code>NotFound</code>, <code>NetworkError</code>, <code>BotDetection</code>, <code>ProxyError</code>, <code>UnknownNetworkError</code>, and <code>DownloadFailed</code> are catchable through <code>base_api.modules.errors</code>. They derive from <code>ScraperException</code>, which now derives from <code>BaseScraperError</code>. Existing provider import paths remain valid.</p>
+    <p>See <a href="../eaf_base_api/index.html#logging">Logging &amp; Cleanup</a> for application logging setup.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Exception</th><th>Trigger Cause</th></tr></thead>
+            <tbody>
+                <tr><td><code>NotFound</code></td><td>Server returned HTTP 404 (e.g. video/album deleted)</td></tr>
+                <tr><td><code>NetworkError</code></td><td>Request failed due to a network error, exhausted request retries, or a non-404 HTTPStatusError</td></tr>
+                <tr><td><code>BotDetection</code></td><td>Bot-protection challenge block detected</td></tr>
+                <tr><td><code>ProxyError</code></td><td>Proxy configuration failed or proxy is down</td></tr>
+                <tr><td><code>UnknownNetworkError</code></td><td>Unexpected network errors</td></tr>
+                <tr><td><code>DownloadFailed</code></td><td>Download preparation or transfer failed; the video URL is included and __cause__ retains the original exception</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> MediaLoadError
+<span class="token-keyword">from</span> xfreehd_api.modules.errors <span class="token-keyword">import</span> NotFound, BotDetection
+
+<span class="token-keyword">try</span>:
+    video = <span class="token-keyword">await</span> client.get_video(url)
+<span class="token-keyword">except</span> <span class="token-class">MediaLoadError</span> <span class="token-keyword">as</span> error:
+    <span class="token-keyword">if</span> isinstance(error.original_error, NotFound):
+        <span class="token-builtin">print</span>(<span class="token-string">"This video does not exist!"</span>)
+    <span class="token-keyword">elif</span> isinstance(error.original_error, BotDetection):
+        <span class="token-builtin">print</span>(<span class="token-string">"Scraper was blocked by anti-bot measures."</span>)
+    <span class="token-keyword">else</span>:
+        <span class="token-keyword">raise</span></code></pre>
+    </div>
+</div>
+
+<!-- ================================================================
+     CHANGELOG
+     ================================================================ -->
+<div class="section" id="changelog-section">
+    <span class="section-anchor" id="changelog"></span>
+    <h2><span class="section-icon">📝</span> Changelog</h2>
+    <h3>2.0.1 — 2026-11-30</h3>
+    <ul>
+       <li>Scope the fallback rating to the requested video so a private page cannot pick up a recommendation's rating.</li>
+    </ul>
+
+    <h3>2.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Add one-based offsets and full scans to video search. Album image aggregation accepts a page count and offset and still fetches the full album by default.</li>
+    </ul>
+
+<h3>1.7.4 — 2026-10-27</h3>
+<ul>
+<li>Normalize bare IDs, relative paths and embed links for videos and albums.</li>
+<li>Return the available video qualities consistently and accept numeric quality aliases.</li>
+<li>Expose private-video status and tolerate optional ratings and duration metadata.</li>
+<li>Handle empty albums safely and reject invalid image page numbers.</li>
+<li>Encode search terms and support sorting and time-frame options.</li>
+<li>Add async client lifecycle support and improve missing-file handling in the CLI.</li>
+</ul>
+<p><a href="https://github.com/EchterAlsFake/unofficial-api-for-xfreehd/releases/tag/1.7.4">GitHub release and distribution files</a> · <a href="https://pypi.org/project/unofficial-api-for-xfreehd/1.7.4/">PyPI 1.7.4</a></p>
+<p>Uses the published <code>eaf-base-api&gt;=4.2.5</code> dependency.</p>
+
+
+    <h3>1.7.1 — 2026-09-15</h3>
+    <ul>
+        <li><code>a728c0e</code> / <code>b18b650</code> / <code>fb5e92c</code> — Adopted shared request and download error handling from <code>base_api.modules.provider</code> (requiring <code>eaf-base-api&gt;=4.2.0</code>). Failed downloads now raise <code>DownloadFailed</code> with complete diagnostic context. Expanded <code>Video</code> metadata with <code>author_thumbnail</code>, <code>author_url</code>, <code>author_subscribers</code>, <code>embed_url</code>, and <code>rating</code>. Cleanly report removed or unavailable videos via <code>ResourceGone</code>. Added robust fallback selectors and offline extraction unit tests.</li>
+    </ul>
+
+    <h3>1.7.1 — 2026-08-14 <code>264b618</code></h3>
+    <ul>
+        <li>Added <code>Video.video_qualities()</code> for consumers that need numeric quality tiers for the current one- or two-CDN layouts.</li>
+    </ul>
+
+    <h3>1.7 — 2026-08-11 <code>d41c536</code></h3>
+    <ul>
+        <li>Added the <code>py.typed</code> marker and changed unset iterator retry policies to resolve from the live <code>RuntimeConfig</code>.</li>
+        <li>Updated the package version from 1.6 to 1.7.</li>
+    </ul>
+
+    <h3>IteratorConfig synchronization — 2026-08-08 <code>5f55f07</code></h3>
+    <ul>
+        <li>Replaced the legacy per-call iterator arguments with <code>IteratorConfig</code>.</li>
+        <li>Preserved the required <code>html</code> source loading for search results.</li>
+    </ul>
+
+    <h3>Core v4 migration — 2026-08-07 <code>bf40a03</code></h3>
+    <ul>
+        <li>Migrated to eaf-base-api 4.x with explicit request methods and source-aware media loading.</li>
+        <li>Added bounded retries, structured errors, extractor validation, improved concurrency, and deterministic stream cleanup.</li>
+        <li>Removed obsolete compatibility code and adopted the current <code>ScrapeResult</code> model.</li>
+    </ul>
+</div>
+
+<!-- ================================================================
+     PLATFORMS
+     ================================================================ -->
+<!-- ================================================================
+     CLI USAGE
+     ================================================================ -->
+<div class="section" id="cli-section">
+    <span class="section-anchor" id="cli"></span>
+    <h2><span class="section-icon">💻</span> CLI Usage</h2>
+
+    <p>The CLI entry point configures console logging at INFO level. Caught per-URL failures include the URL and full traceback; the default log format shows the logger, file, line, and function. Library applications should configure logging once at startup.</p>
+
+    <p>XFreeHD API includes a command-line interface accessible via <code>xfreehd_api</code> or <code>python -m xfreehd_api</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-comment"># Download a single video</span>
+xfreehd_api --download "https://www.xfreehd.com/video/12345/sample" --quality best --output ./downloads --no-title False
+
+<span class="token-comment"># Or invoke via python -m</span>
+python -m xfreehd_api --download "https://www.xfreehd.com/video/12345/sample" --quality best --output ./downloads --no-title False
+
+<span class="token-comment"># Download from a line-separated file of URLs</span>
+xfreehd_api --file urls.txt --quality best --output ./downloads --no-title False</code></pre>
+    </div>
+
+    <h3>CLI Options</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>--download URL</code></td><td>Video URL to download</td></tr>
+                <tr><td><code>--file FILE</code></td><td>Text file with URLs (separated by newlines)</td></tr>
+                <tr><td><code>--quality QUALITY</code></td><td>Video quality: <code>best</code>, <code>half</code>, <code>worst</code></td></tr>
+                <tr><td><code>--output DIR</code></td><td>Destination directory or output file path</td></tr>
+                <tr><td><code>--no-title True/False</code></td><td>Skip auto-appending video title to output filename (default: <code>False</code>)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="platforms-section">
+    <span class="section-anchor" id="platforms"></span>
+    <h2><span class="section-icon">🖥️</span> Supported Platforms</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Platform</th><th>Architecture</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Windows 11</td><td>x64</td><td>✅ Tested</td></tr>
+                <tr><td>macOS Sequoia</td><td>x86_64 / arm64</td><td>✅ Tested</td></tr>
+                <tr><td>Linux (Arch)</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Android 16</td><td>aarch64</td><td>✅ Tested</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- END:MAIN_CONTENT -->

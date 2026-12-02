@@ -1,0 +1,744 @@
+<!-- ============================================================
+     HQPorner API Documentation — Content File
+     ============================================================ -->
+
+<!-- META -->
+<!-- SLOT:TITLE = HQPorner API -->
+<!-- SLOT:HERO_TITLE = HQPorner API -->
+<!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for HQPorner. Fetch videos, metadata, search, get videos by actress or category, and download content — all powered by the eaf_base_api networking engine. -->
+<!-- SLOT:VERSION = 2.5.2 -->
+<!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-hqporner -->
+<!-- SLOT:PYPI_PACKAGE = unofficial-api-for-hqporner -->
+
+<!-- SIDEBAR_NAV -->
+<!-- BEGIN:SIDEBAR_NAV -->
+<div class="nav-section-title">Getting Started</div>
+<a href="#installation" class="nav-link">Installation</a>
+<a href="#quickstart" class="nav-link">Quick Start</a>
+<a href="#configuration" class="nav-link">Configuration</a>
+
+<div class="nav-section-title">Core Objects</div>
+<div class="nav-collapsible">
+    <a href="#client" class="nav-link nav-link-parent">Client <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#client-get_video" class="nav-link nav-link-sub">get_video()</a>
+        <a href="#client-get_videos_by_actress" class="nav-link nav-link-sub">get_videos_by_actress()</a>
+        <a href="#client-get_videos_by_category" class="nav-link nav-link-sub">get_videos_by_category()</a>
+        <a href="#client-search_videos" class="nav-link nav-link-sub">search_videos()</a>
+        <a href="#client-get_top_porn" class="nav-link nav-link-sub">get_top_porn()</a>
+        <a href="#client-get_random_video" class="nav-link nav-link-sub">get_random_video()</a>
+        <a href="#client-get_all_categories" class="nav-link nav-link-sub">get_all_categories()</a>
+        <a href="#client-get_brazzers_videos" class="nav-link nav-link-sub">get_brazzers_videos()</a>
+    </div>
+</div>
+
+<div class="nav-collapsible">
+    <a href="#video" class="nav-link nav-link-parent">Video <span class="toggle-icon">▼</span></a>
+    <div class="nav-sub-links">
+        <a href="#video-video_qualities" class="nav-link nav-link-sub">video_qualities</a>
+        <a href="#video-download" class="nav-link nav-link-sub">download()</a>
+    </div>
+</div>
+
+<div class="nav-section-title">Features</div>
+<a href="#searching" class="nav-link">Search & Filtering</a>
+<a href="#downloading" class="nav-link">Downloading</a>
+<a href="#pagination" class="nav-link">Pagination & Iterators</a>
+<a href="#error-handling" class="nav-link">Error Handling</a>
+
+<div class="nav-section-title">Extras</div>
+<a href="#cli" class="nav-link">CLI Usage</a>
+<a href="#changelog" class="nav-link">Changelog</a>
+<a href="#platforms" class="nav-link">Platforms</a>
+<!-- END:SIDEBAR_NAV -->
+
+<!-- MAIN_CONTENT -->
+<!-- BEGIN:MAIN_CONTENT -->
+
+<!-- ================================================================
+     DISCLAIMER & FEATURES
+     ================================================================ -->
+<div class="section" id="intro-section">
+    <div class="info-box warning" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.08); color: #fca5a5;">
+        <div class="info-box-title" style="color: #ef4444; font-size: 14px;">⚠️ Legal Disclaimer</div>
+        I maintain this independent project. It is not affiliated with, endorsed by, or sponsored by the supported website. Use only content and accounts you are entitled to access, and respect applicable laws, platform terms and third-party rights. The software does not grant rights to download or redistribute content. My statutory responsibilities and liability remain unaffected.
+    </div>
+
+    <div class="info-box success" style="margin-top: 24px;">
+        <div class="info-box-title" style="font-size: 14px;">💚 Support & Commercial Licensing</div>
+        If you find this project helpful, please consider donating to support its continued development! <br><br>
+        
+        <div style="margin: 16px 0;">
+            <a href="https://nowpayments.io/donation/EchterAlsFake" class="btn-donate" target="_blank" rel="noreferrer noopener" style="border-bottom: none;">
+                <span style="font-size: 20px;">💎</span> Donate Crypto
+            </a>
+        </div>
+        
+        <strong>Other Options:</strong><br>
+        • <a href="https://paypal.me/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">PayPal</a><br>
+        • <a href="https://ko-fi.com/EchterAlsFake" style="color: #4ade80; text-decoration: underline;" target="_blank">Ko-Fi</a><br><br>
+        
+        For extended features, enterprise integrations, or custom commercial licensing, please contact 
+        <a href="mailto:support@echteralsfake.me" style="color: #4ade80; font-weight: 600; text-decoration: underline;">support@echteralsfake.me</a>.
+    </div>
+
+    </div>
+
+<div class="section" id="installation-section">
+    <span class="section-anchor" id="installation"></span>
+    <h2><span class="section-icon">📦</span> Installation</h2>
+
+    <p>Install from PyPI using pip:</p>
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code>pip install unofficial-api-for-hqporner</code></pre>
+    </div>
+
+    <p>For <strong>CLI formatting</strong> support (recommended), install with the optional <code>cli</code> dependency:</p>
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code>pip install unofficial-api-for-hqporner[cli]</code></pre>
+    </div>
+
+    <div class="info-box note">
+        <div class="info-box-title">Note</div>
+        Requires <strong>Python ≥ 3.12</strong>. Version 2.5.2 depends on <code>eaf-base-api&gt;=4.0.0</code>, which is installed automatically.
+    </div>
+
+<p>Release <strong>2.5.2</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+</div>
+
+<div class="section" id="quickstart-section">
+    <span class="section-anchor" id="quickstart"></span>
+    <h2><span class="section-icon">🚀</span> Quick Start</h2>
+
+    <p>Every method in this API is <strong>asynchronous</strong>. You need to run your code inside an <code>async</code> function:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">import</span> asyncio
+<span class="token-keyword">from</span> hqporner_api <span class="token-keyword">import</span> Client
+
+<span class="token-keyword">async def</span> <span class="token-function">main</span>():
+    client = <span class="token-class">Client</span>()
+
+    <span class="token-comment"># Fetch a video</span>
+    video = <span class="token-keyword">await</span> client.get_video(<span class="token-string">"https://hqporner.com/hd/..."</span>)
+
+    <span class="token-comment"># Access metadata</span>
+    <span class="token-builtin">print</span>(video.title)
+    <span class="token-builtin">print</span>(video.length)
+    <span class="token-builtin">print</span>(video.pornstars)
+
+    <span class="token-comment"># Download the video</span>
+    <span class="token-keyword">from</span> hqporner_api <span class="token-keyword">import</span> DownloadConfigRAW
+    config = <span class="token-class">DownloadConfigRAW</span>(quality=<span class="token-string">"best"</span>, path=<span class="token-string">"./downloads"</span>)
+    <span class="token-keyword">await</span> video.download(configuration=config)
+
+asyncio.run(main())</code></pre>
+    </div>
+</div>
+
+<div class="section" id="configuration-section">
+    <span class="section-anchor" id="configuration"></span>
+    <h2><span class="section-icon">⚙️</span> Configuration</h2>
+
+    <p>The entire API relies on <code>eaf_base_api</code> for its networking. Configure one proxy, timeouts, and request attempts through <code>RuntimeConfig</code>, or pass a custom <code>BaseCore</code> into the Client.</p>
+    <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> BaseCore
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> RuntimeConfig
+<span class="token-keyword">from</span> hqporner_api <span class="token-keyword">import</span> Client
+
+my_config = <span class="token-class">RuntimeConfig</span>()
+my_config.proxy = <span class="token-string">"socks5://127.0.0.1:9050"</span>
+my_config.request_attempts = <span class="token-number">4</span>  <span class="token-comment"># Total attempts, including the first request</span>
+
+core = <span class="token-class">BaseCore</span>(configuration=my_config)
+client = <span class="token-class">Client</span>(core=core)</code></pre>
+    </div>
+
+    <h3>Iterator, retry, and error policy</h3>
+    <p>Every listing method now accepts one <code>IteratorConfig | None</code>. HQPorner's default eagerly loads <code>"html"</code>, skips terminal page failures, and otherwise resolves concurrency and bounded retries from the core's <code>RuntimeConfig</code>.</p>
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorAction, ErrorMode, ResultOrder, RetryPolicy, ScrapeErrorContext
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> IteratorConfig
+
+<span class="token-keyword">async def</span> <span class="token-function">handle_scrape_error</span>(context: ScrapeErrorContext) -&gt; ErrorAction:
+    <span class="token-builtin">print</span>(context.stage, context.url, context.attempt, context.error)
+    <span class="token-keyword">return</span> ErrorAction.RETRY
+
+retry = <span class="token-class">RetryPolicy</span>(
+    max_attempts=<span class="token-number">3</span>, base_delay=<span class="token-number">0.5</span>, multiplier=<span class="token-number">2.0</span>, max_delay=<span class="token-number">8.0</span>, jitter=<span class="token-number">0.25</span>
+)
+iterator_config = <span class="token-class">IteratorConfig</span>(
+    max_page_concurrency=<span class="token-number">2</span>,
+    max_item_concurrency=<span class="token-number">10</span>,
+    load_specific_sources=(<span class="token-string">"html"</span>,),
+    order=ResultOrder.ORIGINAL,
+    page_retry=retry,
+    item_retry=retry,
+    page_error_mode=ErrorMode.SKIP,
+    item_error_mode=ErrorMode.YIELD,
+    page_error_handler=handle_scrape_error,
+    item_error_handler=handle_scrape_error,
+)</code></pre>
+    </div>
+    <p><code>max_attempts</code> includes the first attempt. <code>page_error_handler</code> and <code>item_error_handler</code> are routed independently. This example shares one callable because it intentionally applies the same retry decision to both stages; use separate callables when page and item policy differ. Handlers receive <code>ScrapeErrorContext</code> and return <code>ErrorAction.RETRY</code>, <code>RAISE</code>, <code>YIELD</code>, or <code>SKIP</code>; they cannot create an unbounded retry loop.</p>
+</div>
+
+<hr>
+
+<div class="section" id="client-section">
+    <span class="section-anchor" id="client"></span>
+    <h2><span class="section-icon">🔌</span> Client</h2>
+    <p>The <code>Client</code> class is your <strong>entry point</strong> for all interactions. It manages the session and headers, providing methods to search, retrieve category lists, and scrape video listings.</p>
+
+    <h3>Methods</h3>
+
+    <!-- get_video -->
+    <span class="section-anchor" id="client-get_video"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Fetch Video <code>get_video()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches a video page and returns a populated <code>Video</code> object. Supports mobile URL fallbacks automatically.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_video(
+    url: <span class="token-builtin">str</span>,
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Video</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The full HQPorner video URL</span></li>
+            <li class="param-item"><span class="param-name">load_html</span> <span class="param-type">bool</span> <span class="param-desc">— If <code>True</code> (default), fetches and parses the HTML page for metadata</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Video</span>
+    </div>
+
+    <!-- get_videos_by_actress -->
+    <span class="section-anchor" id="client-get_videos_by_actress"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Videos by Actress <code>get_videos_by_actress()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches videos matching the given actress page by page.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_videos_by_actress(
+    name: <span class="token-builtin">str</span>,
+    pages: <span class="token-builtin">int</span> = 5,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">name</span> <span class="param-type">str</span> <span class="param-desc">— The actress name (slug format or full URL)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to fetch (default: <code>5</code>)</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, HTML loading, ordering, retry, and error policy</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_videos_by_category -->
+    <span class="section-anchor" id="client-get_videos_by_category"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Videos by Category <code>get_videos_by_category()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches videos belonging to a specific category page by page.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_videos_by_category(
+    category: Category | <span class="token-builtin">str</span>,
+    pages: <span class="token-builtin">int</span> = 5,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">category</span> <span class="param-type">Category | str</span> <span class="param-desc">— The category name or Enum member</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to fetch (default: <code>5</code>)</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, HTML loading, ordering, retry, and error policy</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- search_videos -->
+    <span class="section-anchor" id="client-search_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Search Videos <code>search_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Searches for videos matching the query text. See <a href="#searching">Search &amp; Filtering</a> for details.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search_videos(
+    query: <span class="token-builtin">str</span>,
+    pages: <span class="token-builtin">int</span> = 5,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search keywords</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of result pages to iterate</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, HTML loading, ordering, retry, and error policy</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_top_porn -->
+    <span class="section-anchor" id="client-get_top_porn"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Top Videos <code>get_top_porn()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches top rated/viewed videos sorted by a specific interval.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_top_porn(
+    sort_by: Sort | <span class="token-builtin">str</span>,
+    pages: <span class="token-builtin">int</span> = 5,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+        
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">sort_by</span> <span class="param-type">Sort | str</span> <span class="param-desc">— Sort interval: <code>Sort.ALL_TIME</code>, <code>Sort.WEEK</code>, <code>Sort.MONTH</code></span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to retrieve</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, HTML loading, ordering, retry, and error policy</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+    <!-- get_random_video -->
+    <span class="section-anchor" id="client-get_random_video"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Random Video <code>get_random_video()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Queries the random endpoint, extracts three random suggestions, and returns one randomly selected <code>Video</code> object.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_random_video(
+    load_html: <span class="token-builtin">bool</span> = <span class="token-keyword">True</span>
+) -&gt; Video</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ Video</span>
+    </div>
+
+    <!-- get_all_categories -->
+    <span class="section-anchor" id="client-get_all_categories"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get All Categories <code>get_all_categories()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Scrapes and returns a complete list of all category slug strings available on HQPorner.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> client.get_all_categories() -&gt; <span class="token-builtin">list</span>[<span class="token-builtin">str</span>]</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[str]</span>
+    </div>
+
+    <!-- get_brazzers_videos -->
+    <span class="section-anchor" id="client-get_brazzers_videos"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Get Brazzers Videos <code>get_brazzers_videos()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Fetches free Brazzers videos hosted on HQPorner.</div>
+        <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_brazzers_videos(
+    pages: <span class="token-builtin">int</span> = 5,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
+
+        <h4 class="method-section-title">Parameters</h4>
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to fetch</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, HTML loading, ordering, retry, and error policy</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>Listing page counts must be positive. Path pagination fetches the first listing followed by <code>/2</code>, <code>/3</code> and later pages without repeating page one. <code>get_top_porn()</code> accepts both <code>all-time</code> and <code>all_time</code>. Actress input can be a name or a valid canonical, www or mobile actress URL. Empty search results exclude the unrelated recommendations displayed beneath the site’s no-results message. Category enumeration returns category cards.</p>
+</div>
+
+<div class="section" id="video-section">
+    <span class="section-anchor" id="video"></span>
+    <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with extracted streaming qualities and download links.</p>
+
+    <h3>Attributes</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video page URL</td></tr>
+                <tr><td><code>title</code></td><td><code>str | None</code></td><td>Video title</td></tr>
+                <tr><td><code>cdn_url</code></td><td><code>str | None</code></td><td>The Altplayer CDN iframe/block URL path</td></tr>
+                <tr><td><code>pornstars</code></td><td><code>list[str] | None</code></td><td>List of actress names featured in the video</td></tr>
+                <tr><td><code>length</code></td><td><code>str | None</code></td><td>Video length/duration (e.g., <code>15:45</code>)</td></tr>
+                <tr><td><code>publish_date</code></td><td><code>str | None</code></td><td>Upload date string</td></tr>
+                <tr><td><code>tags</code></td><td><code>list[str] | None</code></td><td>List of category/tag strings</td></tr>
+                <tr><td><code>direct_download_urls</code></td><td><code>list[str] | None</code></td><td>Resolved direct MP4 links from Altplayer</td></tr>
+                <tr><td><code>thumbnail</code></td><td><code>str | None</code></td><td>Video preview/thumbnail URL</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Methods &amp; Properties</h3>
+
+    <!-- video_qualities -->
+    <span class="section-anchor" id="video-video_qualities"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Available Qualities <code>video_qualities</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-property">property</span>
+            </div>
+        </div>
+        <div class="method-desc">Returns a sorted list of available qualities (resolutions like <code>["360", "480", "720", "1080"]</code>).</div>
+        <div class="method-signature">video.video_qualities -> <span class="token-builtin">list</span>[<span class="token-builtin">str</span>]</div>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ list[str]</span>
+    </div>
+
+    <!-- download -->
+    <span class="section-anchor" id="video-download"></span>
+    <div class="method-card">
+        <div class="method-header-row">
+            <h3 class="method-title">Download Video <code>download()</code></h3>
+            <div class="method-tags">
+                <span class="tag tag-async">async</span>
+            </div>
+        </div>
+        <div class="method-desc">Downloads the video direct MP4 files using range/multipart support. Appends the video title to path unless <code>no_title=True</code>. Ordinary failures raise <code>DownloadFailed</code> with full diagnostic context and chained cause.</div>
+        <div class="method-signature"><span class="token-keyword">await</span> video.download(
+    configuration: DownloadConfigRAW
+)</div>
+        
+        <ul class="param-list">
+            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigRAW</span> <span class="param-desc">— RAW download settings. See <a href="#downloading">Downloading</a>.</span></li>
+        </ul>
+        
+        <h4 class="method-section-title">Returns</h4>
+        <span class="returns-tag">→ bool</span>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p>CDN links are read from ordinary download anchors and fallback HTML strings in the player script. The script is not executed. Absolute and protocol-relative links are resolved normally.</p>
+</div>
+
+<hr>
+
+<div class="section" id="searching-section">
+    <span class="section-anchor" id="searching"></span>
+    <h2><span class="section-icon">🔍</span> Search & Filtering</h2>
+
+    <p>Perform searches or sort categories using these helper Enums:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ResultOrder
+<span class="token-keyword">from</span> base_api.modules.config <span class="token-keyword">import</span> IteratorConfig
+<span class="token-keyword">from</span> hqporner_api <span class="token-keyword">import</span> Category, Sort
+
+<span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.get_videos_by_category(
+    category=Category.QUALITY_4K,
+    pages=<span class="token-number">3</span>,
+    iterator_config=<span class="token-class">IteratorConfig</span>(
+        load_specific_sources=(<span class="token-string">"html"</span>,),
+        order=ResultOrder.ORIGINAL,
+    ),
+):
+    <span class="token-keyword">if</span> result.succeeded:
+        <span class="token-builtin">print</span>(result.unwrap().title)</code></pre>
+    </div>
+
+    <h3>Sorting Enums</h3>
+
+    <h4>Sort (Top Lists)</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Value</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>Sort.ALL_TIME</code></td><td>All time top videos</td></tr>
+                <tr><td><code>Sort.WEEK</code></td><td>Weekly top videos</td></tr>
+                <tr><td><code>Sort.MONTH</code></td><td>Monthly top videos</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Category (Slugs)</h4>
+    <p>A partial list of available categories within the <code>Category</code> StrEnum (refer to <code>hqporner_api.modules.locals</code> for the full list):</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Enum Member</th><th>Slug Value</th></tr></thead>
+            <tbody>
+                <tr><td><code>Category.QUALITY_HD</code></td><td>"1080p-porn"</td></tr>
+                <tr><td><code>Category.QUALITY_4K</code></td><td>"4k-porn"</td></tr>
+                <tr><td><code>Category.FPS_60</code></td><td>"60fps-porn"</td></tr>
+                <tr><td><code>Category.MILF</code></td><td>"milf"</td></tr>
+                <tr><td><code>Category.LESBIAN</code></td><td>"lesbian"</td></tr>
+                <tr><td><code>Category.POV</code></td><td>"pov"</td></tr>
+                <tr><td><code>Category.ASIAN</code></td><td>"asian"</td></tr>
+                <tr><td><code>Category.AMATEUR</code></td><td>"amateur"</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="downloading-section">
+    <span class="section-anchor" id="downloading"></span>
+    <h2><span class="section-icon">⬇️</span> Downloading</h2>
+
+    <p>HQPorner videos host direct MP4 media files instead of HLS streams. All downloads are configured using the <code>DownloadConfigRAW</code> dataclass:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> hqporner_api <span class="token-keyword">import</span> DownloadConfigRAW
+
+config = <span class="token-class">DownloadConfigRAW</span>(
+    quality=<span class="token-string">"best"</span>,           <span class="token-comment"># "best", "half", "worst", or height int (e.g. 720)</span>
+    path=<span class="token-string">"./downloads"</span>,       <span class="token-comment"># Output directory or file path</span>
+    no_title=<span class="token-keyword">False</span>,           <span class="token-comment"># Auto-append video.title + ".mp4" if False</span>
+    allow_multipart=<span class="token-keyword">True</span>,     <span class="token-comment"># Use multi-threaded range requests</span>
+    max_workers=<span class="token-number">5</span>             <span class="token-comment"># Number of parallel download threads</span>
+)
+
+success = <span class="token-keyword">await</span> video.download(configuration=config)</code></pre>
+    </div>
+
+    <h3>DownloadConfigRAW — Full Options</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>quality</code></td><td><code>str | int</code></td><td>—</td><td><strong>Required.</strong> "best", "half", "worst", or resolution height (360, 480, 720, 1080, etc.)</td></tr>
+                <tr><td><code>path</code></td><td><code>str</code></td><td><code>"./"</code></td><td>Output directory or exact file path</td></tr>
+                <tr><td><code>no_title</code></td><td><code>bool</code></td><td><code>False</code></td><td>If <code>True</code>, treat path as the exact destination filename</td></tr>
+                <tr><td><code>callback</code></td><td><code>(int, int) → None</code></td><td><code>None</code></td><td>Progress callback <code>(downloaded, total)</code></td></tr>
+                <tr><td><code>stop_event</code></td><td><code>asyncio.Event</code></td><td><code>None</code></td><td>Set this event to cancel the download</td></tr>
+                <tr><td><code>allow_multipart</code></td><td><code>bool</code></td><td><code>True</code></td><td>Enable parallel segmented downloads using range requests</td></tr>
+                <tr><td><code>max_workers</code></td><td><code>int</code></td><td><code>5</code></td><td>Maximum concurrent worker threads for downloading segments</td></tr>
+                <tr><td><code>read_timeout</code></td><td><code>float</code></td><td><code>120.0</code></td><td>Connection read timeout in seconds for chunk fetching</td></tr>
+                <tr><td><code>chunk_size</code></td><td><code>int</code></td><td><code>1024</code></td><td>Download buffer chunk size in bytes</td></tr>
+                <tr><td><code>max_retries</code></td><td><code>int</code></td><td><code>5</code></td><td>Max retries per worker when downloading chunks</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section" id="pagination-section">
+    <span class="section-anchor" id="pagination"></span>
+    <h2><span class="section-icon">📄</span> Pagination & Iterators</h2>
+
+    <p>Methods like <code>search_videos()</code>, <code>get_videos_by_actress()</code>, and <code>get_videos_by_category()</code> return async generators yielding immutable <code>ScrapeResult[Video]</code> instances:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> client.search_videos(<span class="token-string">"college"</span>, pages=<span class="token-number">2</span>):
+    <span class="token-keyword">if</span> result.succeeded:
+        video = result.unwrap()
+        <span class="token-builtin">print</span>(video.title)
+    <span class="token-keyword">else</span>:
+        <span class="token-builtin">print</span>(f<span class="token-string">"{result.stage} failed for {result.url}: {result.error}"</span>)</code></pre>
+    </div>
+
+    <h3>ScrapeResult</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>url</code></td><td><code>str</code></td><td>The video URL</td></tr>
+                <tr><td><code>stage</code></td><td><code>ScrapeStage</code></td><td><code>ITEM</code> for media results or <code>PAGE</code> for yielded page failures</td></tr>
+                <tr><td><code>page_index</code></td><td><code>int</code></td><td>Zero-based page index</td></tr>
+                <tr><td><code>item_index</code></td><td><code>int | None</code></td><td>Extractor position, or <code>None</code> for a page failure</td></tr>
+                <tr><td><code>attempts</code></td><td><code>int</code></td><td>Number of stage attempts used</td></tr>
+                <tr><td><code>item</code></td><td><code>Video | None</code></td><td>The populated Video when successful</td></tr>
+                <tr><td><code>error</code></td><td><code>ScrapeOperationError | None</code></td><td>The typed page or item failure</td></tr>
+                <tr><td><code>succeeded</code></td><td><code>bool</code></td><td>True when <code>item</code> is present</td></tr>
+                <tr><td><code>unwrap()</code></td><td><code>Video</code></td><td>Returns the item or raises the stored typed error</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>IteratorConfig Parameters</h3>
+    <p>All iterator methods accept a single <code>iterator_config</code>. The most commonly customized fields are:</p>
+    <ul class="param-list">
+        <li class="param-item"><span class="param-name">max_item_concurrency</span> <span class="param-type">int | None</span> <span class="param-desc">— Concurrent Video work; <code>None</code> resolves from <code>RuntimeConfig.videos_concurrency</code>.</span></li>
+        <li class="param-item"><span class="param-name">max_page_concurrency</span> <span class="param-type">int | None</span> <span class="param-desc">— Concurrent page work; <code>None</code> resolves from <code>RuntimeConfig.pages_concurrency</code>.</span></li>
+        <li class="param-item"><span class="param-name">load_specific_sources</span> <span class="param-type">Iterable[str]</span> <span class="param-desc">— Keep <code>("html",)</code> to preserve HQPorner's populated Video results.</span></li>
+        <li class="param-item"><span class="param-name">order</span> <span class="param-type">ResultOrder | str</span> <span class="param-desc">— Completion order by default; use <code>ResultOrder.ORIGINAL</code> for page/extractor order.</span></li>
+        <li class="param-item"><span class="param-name">page_retry / item_retry</span> <span class="param-type">RetryPolicy | None</span> <span class="param-desc">— Bounded stage policies; <code>None</code> resolves from RuntimeConfig.</span></li>
+        <li class="param-item"><span class="param-name">page_error_handler / item_error_handler</span> <span class="param-type">ErrorHandler | None</span> <span class="param-desc">— Structured handlers receiving <code>ScrapeErrorContext</code> and returning <code>ErrorAction</code>.</span></li>
+    </ul>
+</div>
+
+<div class="section" id="error-handling-section">
+    <span class="section-anchor" id="error-handling"></span>
+    <h2><span class="section-icon">⚠️</span> Error Handling</h2>
+
+    <p>Source loaders translate request failures into exceptions from <code>hqporner_api.modules.errors</code>. Calls that load media expose ordinary loader failures through <code>base_api.MediaLoadError</code> (or <code>MediaLoadErrors</code> for several sources); inspect <code>original_error</code>/<code>errors</code> as shown. Operations outside media loading may still raise package or core exceptions directly.</p>
+
+    <p>Request and download failures are logged with the operation, target URL, and full original traceback. Translated exceptions retain the original error in <code>__cause__</code>. Download preparation failures (including metadata loading, quality selection, and output path setup) are also wrapped in <code>DownloadFailed</code>; inspect its cause when diagnosing a failure. The specific availability exceptions listed below remain supported. An explicit <code>DownloadCancelled</code> or <code>asyncio.CancelledError</code> propagates without being wrapped in <code>DownloadFailed</code>. Base downloader <code>False</code> and <code>DownloadReport</code> results remain supported; inspect the result as well as handling exceptions.</p>
+    <p>The common provider errors <code>NotFound</code>, <code>NetworkError</code>, <code>BotDetection</code>, <code>ProxyError</code>, <code>UnknownNetworkError</code>, and <code>DownloadFailed</code> are catchable through <code>base_api.modules.errors</code>. They derive from <code>ScraperException</code>, which now derives from <code>BaseScraperError</code>. Existing provider import paths remain valid.</p>
+    <p>See <a href="../eaf_base_api/index.html#logging">Logging &amp; Cleanup</a> for application logging setup.</p>
+    <p><code>InvalidActress</code> derives from <code>ScraperException</code>. <code>NotAvailable</code> derives from the shared <code>VideoUnavailable</code> and is still raised directly when no download qualities are available. Both retain their default messages and accept a custom message.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Exception</th><th>When Raised</th></tr></thead>
+            <tbody>
+                <tr><td><code>InvalidActress</code></td><td>The actress name or URL pattern did not match checks</td></tr>
+                <tr><td><code>NotAvailable</code></td><td>No download qualities are available; this error subclasses <code>VideoUnavailable</code></td></tr>
+                <tr><td><code>NotFound</code></td><td>Server returned HTTP 404</td></tr>
+                <tr><td><code>NetworkError</code></td><td>Request failed due to a network error, exhausted request retries, or a non-404 HTTPStatusError</td></tr>
+                <tr><td><code>BotDetection</code></td><td>Bot protection triggered</td></tr>
+                <tr><td><code>ProxyError</code></td><td>Invalid or failing proxy</td></tr>
+                <tr><td><code>UnknownNetworkError</code></td><td>Unexpected network errors</td></tr>
+                <tr><td><code>DownloadFailed</code></td><td>Download preparation or transfer failed; the video URL is included and __cause__ retains the original exception</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-window">
+        <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> MediaLoadError
+<span class="token-keyword">from</span> hqporner_api.modules.errors <span class="token-keyword">import</span> NotFound, BotDetection
+
+<span class="token-keyword">try</span>:
+    video = <span class="token-keyword">await</span> client.get_video(url)
+<span class="token-keyword">except</span> <span class="token-class">MediaLoadError</span> <span class="token-keyword">as</span> error:
+    <span class="token-keyword">if</span> isinstance(error.original_error, NotFound):
+        <span class="token-builtin">print</span>(<span class="token-string">"Video does not exist"</span>)
+    <span class="token-keyword">elif</span> isinstance(error.original_error, BotDetection):
+        <span class="token-builtin">print</span>(<span class="token-string">"Bypassing bot protection failed"</span>)
+    <span class="token-keyword">else</span>:
+        <span class="token-keyword">raise</span></code></pre>
+    </div>
+</div>
+
+<hr>
+
+<div class="section" id="cli-section">
+    <span class="section-anchor" id="cli"></span>
+    <h2><span class="section-icon">💻</span> CLI Usage</h2>
+
+    <p>The CLI entry point configures console logging at INFO level. Caught per-URL failures include the URL and full traceback; the default log format shows the logger, file, line, and function. Library applications should configure logging once at startup.</p>
+
+    <p>The HQPorner API package includes a rich CLI accessible via <code>hqporner_api</code> or <code>python -m hqporner_api</code>:</p>
+
+    <div class="code-window">
+        <div class="code-header"><span>bash</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><code><span class="token-comment"># Download a single video</span>
+hqporner_api --download "https://hqporner.com/hd/..." --quality best --output ./downloads --no-title False
+
+<span class="token-comment"># Search and download resulting videos</span>
+hqporner_api --search "blonde" --pages 2 --quality 1080 --output ./blonde_videos/ --concurrency 3</code></pre>
+    </div>
+
+    <h3>CLI Options</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>--download URL</code></td><td>Download a single video from the specified URL</td></tr>
+                <tr><td><code>--file FILE</code></td><td>Read and download URLs from a line-separated text file</td></tr>
+                <tr><td><code>--search QUERY</code></td><td>Search videos by keyword and download matches</td></tr>
+                <tr><td><code>--actress NAME</code></td><td>Download videos featuring the actress name or URL</td></tr>
+                <tr><td><code>--category CATEGORY</code></td><td>Download videos from a specific category</td></tr>
+                <tr><td><code>--random</code></td><td>Download a single randomly chosen video</td></tr>
+                <tr><td><code>--quality QUALITY</code></td><td><strong>Required.</strong> The video quality: <code>best</code>, <code>half</code>, <code>worst</code>, or specific height (e.g. <code>720</code>)</td></tr>
+                <tr><td><code>--output DIR</code></td><td><strong>Required.</strong> The destination path/directory</td></tr>
+                <tr><td><code>--no-title True/False</code></td><td>Skip auto-appending video title to output filename (default: <code>False</code>)</td></tr>
+                <tr><td><code>--pages N</code></td><td>Number of pages to scrape (default: <code>1</code>)</td></tr>
+                <tr><td><code>--concurrency N</code></td><td>Max concurrent downloads to run in parallel (default: <code>3</code>)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+<h3>Behavior and edge cases</h3>
+<p><code>--pages</code> and <code>--concurrency</code> must be positive. Failed downloads are reported per video and in the final batch result.</p>
+</div>
+
+<!-- ================================================================
+     CHANGELOG
+     ================================================================ -->
+<div class="section" id="changelog-section">
+    <span class="section-anchor" id="changelog"></span>
+    <h2><span class="section-icon">📜</span> Changelog</h2>
+<h3>2.5.2 — 2026-10-27 (current)</h3>
+<ul>
+<li>Fetch distinct listing pages and handle the all-time sorting option correctly.</li>
+<li>Return an empty search when the site shows recommendations below its no-results message.</li>
+<li>Accept canonical, www and mobile actress links, and correct the mobile 404 fallback.</li>
+<li>Limit category results to actual category cards and resolve listing and image links correctly.</li>
+<li>Extract CDN download links from both ordinary anchors and JavaScript HTML strings.</li>
+<li>Reject zero page or concurrency limits and report CLI batch failures accurately.</li>
+</ul>
+<p><a href="https://github.com/EchterAlsFake/unofficial-api-for-hqporner/releases/tag/2.5.2">GitHub release and distribution files</a> · <a href="https://pypi.org/project/unofficial-api-for-hqporner/2.5.2/">PyPI 2.5.2</a></p>
+<p>Uses the published <code>eaf-base-api&gt;=4.2.5</code> dependency.</p>
+
+    <h3>2.5</h3>
+    <ul class="param-list">
+        <li class="param-item"><span class="param-name">2026-09-15 · <code>fccc573</code> / <code>4e702e9</code></span> <span class="param-desc">— Adopted shared request and download error handling with <code>base_api.modules.provider</code> (requiring <code>eaf-base-api&gt;=4.2.0</code>). Failed downloads now raise <code>DownloadFailed</code> with complete diagnostic context. Added layout anchor validations to detect page structure changes. Implemented robust fallback selectors for video metadata and CDN URLs. Enhanced download quality resolution using <code>PATTERN_RESOLUTION</code> and validation. Added snippet-based unit tests for HTML extraction and layout checks.</span></li>
+        <li class="param-item"><span class="param-name">2026-08-11 · <code>a097c19</code></span> <span class="param-desc">— Released 2.5, added generic <code>ScrapeResult[Video]</code> annotations and the <code>py.typed</code> marker, and switched missing iterator policies to live RuntimeConfig-derived defaults.</span></li>
+        <li class="param-item"><span class="param-name">2026-08-08 · <code>e3055d4</code></span> <span class="param-desc">— Centralized every listing method on <code>IteratorConfig</code>, preserving required <code>("html",)</code> loading and page-failure skipping while removing legacy concurrency/loading/order/callback parameters.</span></li>
+        <li class="param-item"><span class="param-name">2026-08-07 · <code>eaceacf</code></span> <span class="param-desc">— Migrated to <code>eaf-base-api&gt;=4.0.0</code>: explicit request methods, source-aware fields/loaders, bounded scheduling, deterministic stream cleanup, structured results/errors, and extractor validation.</span></li>
+    </ul>
+</div>
+
+<div class="section" id="platforms-section">
+    <span class="section-anchor" id="platforms"></span>
+    <h2><span class="section-icon">🖥️</span> Supported Platforms</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Platform</th><th>Architecture</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Windows 11</td><td>x64</td><td>✅ Tested</td></tr>
+                <tr><td>macOS Sequoia</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Linux (Arch)</td><td>x86_64</td><td>✅ Tested</td></tr>
+                <tr><td>Android 16</td><td>aarch64</td><td>✅ Tested</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- END:MAIN_CONTENT -->

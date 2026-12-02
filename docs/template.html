@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09090b">
+    <title><!-- SLOT:TITLE --> — Documentation</title>
+    <meta name="description" content="Documentation for <!-- SLOT:TITLE -->, an asynchronous Python API wrapper by EchterAlsFake.">
+    <link rel="stylesheet" href="../assets/docs.css">
+    <script src="../assets/docs.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="mobile-header">
+        <a class="mobile-brand" href="../">EAF Docs</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" hidden></div>
+
+    <div class="docs-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="../" class="sidebar-logo">
+                    <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
+                    <span class="sidebar-logo-text"><!-- SLOT:HERO_TITLE --></span>
+                </a>
+                <span class="sidebar-version">v<!-- SLOT:VERSION --></span>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- SLOT:SIDEBAR_NAV -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../#mcp" class="sidebar-mcp-promo-link" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 7px 10px; border-radius: 4px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25); color: var(--accent-strong); font-size: 13px; font-weight: 600; text-decoration: none;">
+                    <span style="font-size: 14px;">⚡</span>
+                    <span>Official MCP Server</span>
+                </a>
+                <a href="<!-- SLOT:GITHUB_URL -->" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>Source on GitHub</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="docs-stage">
+            <div class="docs-grid">
+                <main class="main-content" id="main-content" tabindex="-1">
+                    <header class="hero">
+                        <nav class="breadcrumbs" aria-label="Breadcrumb">
+                            <a href="../">Documentation</a>
+                            <span aria-hidden="true">/</span>
+                            <span><!-- SLOT:HERO_TITLE --></span>
+                        </nav>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v<!-- SLOT:VERSION --></div>
+                        <h1><!-- SLOT:HERO_TITLE --></h1>
+                        <p><!-- SLOT:HERO_SUBTITLE --></p>
+                        <div class="hero-actions">
+                            <button class="install-cmd" type="button" onclick="copyInstall(this)" title="Copy install command">
+                                <span class="prompt" aria-hidden="true">$</span>
+                                <code><!-- SLOT:INSTALL_COMMAND --></code>
+                                <span class="copy-icon" aria-hidden="true">Copy</span>
+                            </button>
+                            <a href="<!-- SLOT:GITHUB_URL -->" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </header>
+
+                    <article class="content-area">
+<!-- SLOT:MCP_BANNER -->                        <!-- SLOT:MAIN_CONTENT -->
+                    </article>
+
+                    <footer class="page-footer">
+                        <span>© 2023–2026 <a href="https://github.com/EchterAlsFake">Johannes Habel</a> · <!-- SLOT:LICENSE_LABEL --></span>
+                        <span>Built on <a href="<!-- SLOT:ENGINE_URL -->"><!-- SLOT:ENGINE_NAME --></a></span>
+                    </footer>
+                </main>
+
+                <aside class="page-toc" aria-label="On this page">
+                    <div class="page-toc-inner">
+                        <p class="page-toc-title">On this page</p>
+                        <nav id="pageTocList"></nav>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <a href="#main-content" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+</body>
+</html>
