@@ -12,6 +12,9 @@ jobs:
       - run: mcp_service/.venv/bin/python docs/build.py
       - run: mcp_service/.venv/bin/python -m unittest discover -s tests
       - run: mcp_service/.venv/bin/python -m unittest discover -s mcp_service/tests
+      - run: uvx --from ruff==0.15.20 ruff check --select F,E9 mcp_service --exclude .venv
+      - run: uv export --project mcp_service --locked --no-emit-project -o /tmp/mcp-requirements.txt
+      - run: uvx --from pip-audit pip-audit --no-deps --disable-pip -r /tmp/mcp-requirements.txt
       - uses: actions/upload-artifact@v4
         with:
           name: docs-site
