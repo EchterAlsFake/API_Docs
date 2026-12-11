@@ -13,6 +13,10 @@ keywords:
 
 Records the versions and documented changes for the YouPorn API.
 
+## 2.1.0 — 2026-12-11
+
+YouPorn API 2.1.0 adds signed-in collections, favorites, watch history, and subscriptions. See [Account](reference/account.md).
+
 ## 2.0.0 — 2026-11-15
 
 - Use one-based offsets for search, profiles, and collections. Follow the listing's next page until the site ends the feed.

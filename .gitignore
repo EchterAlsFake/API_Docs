@@ -3,3 +3,6 @@ uv.lock
 __pycache__/
 .venv/
 /docs/dist/
+
+/site/dist/
+/site/preview/

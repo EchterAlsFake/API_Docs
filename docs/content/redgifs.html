@@ -1,13 +1,16 @@
 <!-- SLOT:TITLE = RedGIFs API -->
 <!-- SLOT:HERO_TITLE = RedGIFs API -->
 <!-- SLOT:HERO_SUBTITLE = An asynchronous Python API for RedGIFs videos, images, creator profiles, tags, niches, public collections, lazy API/HTML metadata and direct downloads. Powered by eaf_base_api. -->
-<!-- SLOT:VERSION = 1.1.0 -->
+<!-- SLOT:VERSION = 1.2.0 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-redgifs -->
+<!-- SLOT:PYTHON_REQUIRES = >=3.12 -->
+<!-- SLOT:IMPORT_NAME = redgifs_api -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-redgifs -->
 <!-- SLOT:LICENSE_LABEL = AGPL-3.0-only -->
 
 <!-- BEGIN:SIDEBAR_NAV -->
 <a href="#getting-started" class="nav-link">RedGIFs API getting started</a>
+<a href="#reference-account" class="nav-link">Account</a>
 <a href="#reference-client" class="nav-link">Client</a>
 <a href="#reference-video" class="nav-link">Video</a>
 <a href="#reference-image" class="nav-link">Image</a>
@@ -30,7 +33,7 @@
 <!-- BEGIN:MAIN_CONTENT -->
 <section class="section" id="getting-started">
 <h2>RedGIFs API getting started</h2>
-<p>Version <strong>1.0.0</strong>. Distribution: <code>unofficial-api-for-redgifs</code>. Import: <code>redgifs_api</code>.
+<p>Version <strong>1.2.0</strong>. Distribution: <code>unofficial-api-for-redgifs</code>. Import: <code>redgifs_api</code>.
 Requires Python 3.12+, <code>eaf-base-api&gt;=4.3.0</code>, and <code>selectolax</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-redgifs
@@ -66,7 +69,7 @@ An ordinary anonymous public session token is reused per client and refreshed on
 HTTP 401. API authorization headers are not copied to CDN requests or global headers.</p>
 <p>Videos and images have independent <code>api</code> and <code>html</code> sources. API loading defaults on;
 HTML loading defaults off. Display <code>title</code> requires HTML. Users, niches and collections
-have an <code>api</code> source only. No account, separate Model/Channel, or Gallery class exists.</p>
+have an <code>api</code> source only. Use <a href="#reference-account">Account</a> for signed-in lists.</p>
 <p>Validation is incomplete: the final 2026-11-10 run had <strong>38 passed / 12 failed / 0 skipped</strong>,
 with all terminal failures caused by HTTP 429. Earlier runs also demonstrated upstream
 pagination omissions. Pacing is configurable, not a guarantee that quotas have reset.
@@ -75,15 +78,61 @@ See <a href="#guides-live-validation">validation</a>, <a href="#reference-client
 <a href="../eaf_base_api/">shared configuration</a>.</p>
 </section>
 
+<section class="section" id="reference-account">
+<h2>Account</h2>
+<p>Install <code>browser-cookie3</code> to import an existing Brave sign-in. Pass the cookie jar directly so the authentication cookie retains its domain and path.</p>
+<pre><code class="language-python">import asyncio
+import browser_cookie3
+from redgifs_api import Client, Image
+
+async def main():
+    cookies = await asyncio.to_thread(browser_cookie3.brave, domain_name=&quot;redgifs.com&quot;)
+    async with Client() as client:
+        account = client.get_account(cookies)
+        await account.verify_session()
+        async with account.get_favorites(pages=&quot;all&quot;) as liked:
+            async for result in liked:
+                media = result.unwrap()
+                print(&quot;image&quot; if isinstance(media, Image) else &quot;GIF&quot;, media.url)
+
+asyncio.run(main())
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>account.get_favorites(media_type=&quot;all&quot;)</code></td>
+<td>Liked media in feed order. Use <code>&quot;gif&quot;</code> for videos or <code>&quot;image&quot;</code> for stills.</td>
+</tr>
+<tr>
+<td><code>account.get_collections()</code></td>
+<td>The account’s public and private <code>Collection</code> objects. Iterate <code>folder.items()</code> for mixed media.</td>
+</tr>
+<tr>
+<td><code>account.get_subscriptions()</code></td>
+<td>Followed <code>User</code> objects. Each has a canonical profile URL and an <code>items()</code> stream of GIFs and images.</td>
+</tr>
+</tbody>
+</table>
+<p>All three methods return async result streams and accept keyword arguments <code>pages=1</code>, <code>start_page=1</code>, <code>count=40</code> and <code>iterator_config=None</code>. Liked feeds accept counts from 10 to 100. Use <code>pages=&quot;all&quot;</code> for complete traversal. A signed-in account may have empty lists.</p>
+<p><code>verify_session()</code> checks the live account. An expired or missing sign-in raises <code>base_api.LoginFailed</code>. <code>clear_session()</code> discards the handle’s credentials. <code>copy_session_cookies()</code> returns a copy of the current authentication cookie for applications that manage session storage. Private requests bypass the response cache. Account credentials stay scoped to the authentication and API hosts.</p>
+
+</section>
 <section class="section" id="reference-client">
 <h2>Client — RedGIFs API</h2>
 <p><code>Client(core: BaseCore | None = None)</code> constructs typed objects sharing a configured
-backend. The internal <code>_api</code> argument is private. There is no <code>base_url</code>, account login,
+backend. The internal <code>_api</code> argument is private. There is no <code>base_url</code>,
 <code>get_model</code>, <code>get_channel</code>, <code>get_playlist</code>, or generic <code>get_videos</code> method.</p>
 <p>Use <code>async with Client() as client</code> or <code>await client.close()</code>. Only an internally created
 core is closed. Injected cores remain caller-owned.</p>
 <h3>Media and collection getters</h3>
-<pre><code class="language-python">async def get_video(url: str, load_html: bool = False, load_api: bool = True) -&gt; Video: ...
+<pre><code class="language-python">async def get_media(url: str, *, load_html: bool = False) -&gt; Video | Image: ...
+async def get_video(url: str, load_html: bool = False, load_api: bool = True) -&gt; Video: ...
 async def get_image(url: str, *, load_api: bool = True, load_html: bool = False) -&gt; Image: ...
 async def get_user(url: str, *, load_api: bool = True) -&gt; User: ...
 async def get_niche(url: str, *, load_api: bool = True) -&gt; Niche: ...
@@ -1843,12 +1892,14 @@ domains are accepted. The client exposes no base_url/locale route option. HTTP(S
 is normalized to the canonical HTTPS object identity. Each getter still requires the
 proper resource route; a directory is not an individual media object.</p>
 <p>Publication and current hosted documentation/CI status are not asserted by local
-validation. The latest suite has 38 passing and 12 rate-limited failures; see
+validation. The November 2026 suite had 38 passing and 12 rate-limited failures; see
 <a href="#guides-live-validation">validation</a> for actual capability coverage.</p>
 </section>
 
 <section class="section" id="changelog">
 <h2>Changelog — RedGIFs API</h2>
+<h3>1.2.0</h3>
+<ul><li>Added signed-in likes, saved collections and following. Use <code>Client.get_media()</code> for a watch URL of either type and <code>User.items()</code> for mixed profiles.</li></ul>
     <h3>1.1.0 — 2026-11-15</h3>
     <ul>
         <li>Follow the server's page totals for search and profiles. Collection streams keep the source order of images and videos.</li>

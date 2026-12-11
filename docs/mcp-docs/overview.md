@@ -19,7 +19,7 @@ Introduces the EAF asynchronous Python API ecosystem, its shared base engine, wr
 
 ## Core engine
 
-The shared request, media-loading, iteration, caching, and download runtime used by every wrapper.
+The shared request, media-loading, iteration, caching, and download runtime used by the media wrappers.
 
 ### [Base API](eaf-base-api/overview.md)
 

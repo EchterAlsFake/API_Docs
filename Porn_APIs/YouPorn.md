@@ -26,6 +26,7 @@
 - [Client](#client)
   - [Get a video object](#get-a-video-object)
   - [Download a video](#download-a-video)
+- [Account](#account)
 - [Searching](#searching)
 - [Pornstars](#pornstars)
 - [Channels](#channels)
@@ -51,6 +52,37 @@ Optional extras:
 > [!NOTE]
 > Installing from git may cause issues as I am not separating the master branch
 > from commits which could break things unexpectedly!
+
+# Account
+
+YouPorn API 2.1.0 adds signed-in collections, favorites, watch history, and subscriptions.
+
+Pass a cookie name/value mapping or an http.cookiejar.CookieJar to client.get_account(cookies). The optional browser-cookie3 package can read the YouPorn cookies from a signed-in Brave profile.
+
+```python
+import asyncio
+import browser_cookie3
+from base_api import BaseCore
+from youporn_api import Client
+
+async def main():
+    cookies = browser_cookie3.brave(domain_name="youporn.com")
+    async with BaseCore() as core:
+        account = Client(core).get_account(cookies)
+        async for result in account.get_subscriptions(kind="pornstars", pages="all"):
+            print(result.unwrap().name)
+
+asyncio.run(main())
+```
+
+| Method | Item | Contents |
+|---|---|---|
+| `get_collections()` | Collection | Your own collections. Call collection.videos() to read their videos. |
+| `get_favorites()` | Video | Videos you have favorited. |
+| `get_subscriptions()` | Pornstar or Channel | Subscribed performers followed by channels. Use kind="pornstars" or kind="channels" to select one list. |
+| `get_history()` | Video | Videos in the order shown in your signed-in watch history. |
+
+Each method yields ScrapeResult objects. Call result.unwrap() to get the listed item or raise its error. Listings accept pages (a positive integer or "all"), start_page (one-based), and iterator_config. The default fetches one page of listing metadata. Subscription page limits apply separately to performers and channels.
 
 # Client
 

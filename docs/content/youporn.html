@@ -6,8 +6,11 @@
 <!-- SLOT:TITLE = YouPorn API -->
 <!-- SLOT:HERO_TITLE = YouPorn API -->
 <!-- SLOT:HERO_SUBTITLE = A fully asynchronous high-speed Python API wrapper and scraper for YouPorn. Fetch video details, custom collections, publisher channels, user uploads, and pornstar metadata. Supports dual streaming modes (HLS and raw MP4). Powered by the eaf_base_api networking engine. -->
-<!-- SLOT:VERSION = 2.0.0 -->
+<!-- SLOT:VERSION = 2.1.0 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-youporn -->
+<!-- SLOT:PYTHON_REQUIRES = >=3.12 -->
+<!-- SLOT:IMPORT_NAME = youporn_api -->
+<!-- SLOT:LICENSE_LABEL = AGPL-3.0-only -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-youporn -->
 
 <!-- SIDEBAR_NAV -->
@@ -25,10 +28,12 @@
         <a href="#client-get_pornstar" class="nav-link nav-link-sub">get_pornstar()</a>
         <a href="#client-get_channel" class="nav-link nav-link-sub">get_channel()</a>
         <a href="#client-get_collection" class="nav-link nav-link-sub">get_collection()</a>
+        <a href="#client-get_account" class="nav-link nav-link-sub">get_account()</a>
         <a href="#client-search_videos" class="nav-link nav-link-sub">search_videos()</a>
     </div>
 </div>
 
+<a href="#account" class="nav-link">Account</a>
 <div class="nav-collapsible">
     <a href="#video" class="nav-link nav-link-parent">Video <span class="toggle-icon">▼</span></a>
     <div class="nav-sub-links">
@@ -108,10 +113,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. Version 2.0.0 uses <code>eaf-base-api&gt;=4.3.0</code>, which is installed automatically.
+        Requires <strong>Python ≥ 3.12</strong>. Version 2.1.0 uses <code>eaf-base-api&gt;=4.3.0</code>, which is installed automatically.
     </div>
 
-<p>Release <strong>2.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>2.1.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -195,6 +200,12 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
     </ul>
 
     <h3>Methods</h3>
+
+    <span class="section-anchor" id="client-get_account"></span>
+    <div class="method-card">
+        <h3>get_account(cookies)</h3>
+        <p>Returns an <a href="#account">Account</a> for the signed-in user.</p>
+    </div>
 
     <!-- client-get_video -->
     <span class="section-anchor" id="client-get_video"></span>
@@ -341,6 +352,36 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
 <!-- ================================================================
      VIDEO
      ================================================================ -->
+<div class="section" id="account-section">
+    <span class="section-anchor" id="account"></span>
+    <h2>Account</h2>
+    <p>YouPorn API 2.1.0 adds signed-in collections, favorites, watch history, and subscriptions.</p>
+    <p>Pass a cookie name/value mapping or an http.cookiejar.CookieJar to client.get_account(cookies). The optional browser-cookie3 package can read the YouPorn cookies from a signed-in Brave profile.</p>
+    <pre><code>import asyncio
+import browser_cookie3
+from base_api import BaseCore
+from youporn_api import Client
+
+async def main():
+    cookies = browser_cookie3.brave(domain_name=&quot;youporn.com&quot;)
+    async with BaseCore() as core:
+        account = Client(core).get_account(cookies)
+        async for result in account.get_subscriptions(kind=&quot;pornstars&quot;, pages=&quot;all&quot;):
+            print(result.unwrap().name)
+
+asyncio.run(main())</code></pre>
+    <h3>Account listings</h3>
+    <ul>
+        <li><code>get_collections()</code> returns <code>Collection</code> items. Your own collections. Call collection.videos() to read their videos.</li>
+        <li><code>get_favorites()</code> returns <code>Video</code> items. Videos you have favorited.</li>
+        <li><code>get_subscriptions()</code> returns <code>Pornstar or Channel</code> items. Subscribed performers followed by channels. Use kind=&quot;pornstars&quot; or kind=&quot;channels&quot; to select one list.</li>
+        <li><code>get_history()</code> returns <code>Video</code> items. Videos in the order shown in your signed-in watch history.</li>
+    </ul>
+    <p>Each method yields ScrapeResult objects. Call result.unwrap() to get the listed item or raise its error. Listings accept pages (a positive integer or &quot;all&quot;), start_page (one-based), and iterator_config. The default fetches one page of listing metadata. Subscription page limits apply separately to performers and channels.</p>
+    <h3>Session lifecycle</h3>
+    <p>Use <code>await account.verify_session()</code> to check the login. A rejected login raises <code>LoginFailed</code>. For secure session storage, <code>account.copy_session_cookies()</code> returns a separate cookie jar. Call <code>account.clear_session()</code> to remove the handle’s in-memory cookies.</p>
+</div>
+
 <div class="section" id="video-section">
     <span class="section-anchor" id="video"></span>
     <h2><span class="section-icon">🎬</span> Video</h2>
@@ -759,6 +800,8 @@ youporn_api --file urls.txt --quality best --output ./downloads --no-title False
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
+    <h3>2.1.0 — 2026-12-11</h3>
+    <p>YouPorn API 2.1.0 adds signed-in collections, favorites, watch history, and subscriptions.</p>
     <h3>2.0.0 — 2026-11-15</h3>
     <ul>
         <li>Use one-based offsets for search, profiles, and collections. Follow the listing's next page until the site ends the feed.</li>

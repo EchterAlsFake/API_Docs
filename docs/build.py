@@ -42,6 +42,8 @@ def clean_html_document(content: str) -> str:
 def highlight_python_blocks(content: str) -> str:
     """Render fenced Python examples with the existing documentation token colors."""
     def highlight(match):
+        if re.search(r'<span class="token-[a-z]+">', match.group(2)):
+            return match.group(0)
         source = html.unescape(match.group(2))
         lines = source.splitlines(keepends=True)
         offsets = [0]
@@ -80,11 +82,11 @@ def highlight_python_blocks(content: str) -> str:
     )
 
 
-def build_docs():
+def build_conversion_input(dist_dir):
     base_dir = Path(__file__).parent
     template_path = base_dir / "template.html"
     content_dir = base_dir / "content"
-    dist_dir = base_dir / "dist"
+
 
     if not template_path.exists():
         print(f"Error: Template not found at {template_path}")
@@ -183,7 +185,7 @@ def build_docs():
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(clean_html_document(final_html))
             
-        print(f"✓ Created {out_path.relative_to(base_dir)}")
+        print(f"✓ Created {out_path.relative_to(dist_dir)}")
 
     # 5. Build the central portal index page (dist/index.html)
     print("Building central index hub portal...")
@@ -257,12 +259,14 @@ def build_docs():
     index_html = index_html.replace("<!-- SLOT:CORE_API_CARD -->", core_card_html)
     index_html = index_html.replace("<!-- SLOT:SCRAPER_CARDS -->", scraper_cards_html)
     
+    index_html = index_html.replace("<!-- SLOT:PACKAGE_COUNT -->", str(len(apis_metadata)))
+
     # Save the index to dist/index.html
     index_out_path = dist_dir / "index.html"
     with open(index_out_path, "w", encoding="utf-8") as f:
         f.write(clean_html_document(index_html))
         
-    print(f"✓ Created central index portal at {index_out_path.relative_to(base_dir)}")
+    print(f"✓ Created central index portal at {index_out_path.relative_to(dist_dir)}")
 
     # 6. Copy AI Transparency page
     transparency_src = base_dir / "transparency.html"
@@ -273,6 +277,13 @@ def build_docs():
         print(f"✓ Copied AI Transparency statement to {transparency_dist_dir / 'index.html'}")
 
 
+def build_docs():
+    if __package__:
+        from .reference import build
+    else:
+        from reference import build
+    build(Path(__file__).parent, highlight_python_blocks)
+
+
 if __name__ == "__main__":
     build_docs()
-    print("Done!")

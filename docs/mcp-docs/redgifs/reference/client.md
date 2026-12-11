@@ -20,15 +20,18 @@ keywords:
 # Client — RedGIFs API
 
 `Client(core: BaseCore | None = None)` constructs typed objects sharing a configured
-backend. The internal `_api` argument is private. There is no `base_url`, account login,
+backend. The internal `_api` argument is private. There is no `base_url`,
 `get_model`, `get_channel`, `get_playlist`, or generic `get_videos` method.
 
 Use `async with Client() as client` or `await client.close()`. Only an internally created
 core is closed. Injected cores remain caller-owned.
 
+Use `client.get_account(cookies)` for a signed-in [Account](account.md).
+
 ## Media and collection getters
 
 ```python
+async def get_media(url: str, *, load_html: bool = False) -> Video | Image: ...
 async def get_video(url: str, load_html: bool = False, load_api: bool = True) -> Video: ...
 async def get_image(url: str, *, load_api: bool = True, load_html: bool = False) -> Image: ...
 async def get_user(url: str, *, load_api: bool = True) -> User: ...

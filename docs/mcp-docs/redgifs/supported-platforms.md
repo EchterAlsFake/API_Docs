@@ -43,5 +43,5 @@ is normalized to the canonical HTTPS object identity. Each getter still requires
 proper resource route; a directory is not an individual media object.
 
 Publication and current hosted documentation/CI status are not asserted by local
-validation. The latest suite has 38 passing and 12 rate-limited failures; see
+validation. The November 2026 suite had 38 passing and 12 rate-limited failures; see
 [validation](guides/live-validation.md) for actual capability coverage.

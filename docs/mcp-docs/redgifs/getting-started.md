@@ -1,6 +1,6 @@
 ---
 title: "RedGIFs API getting started"
-summary: "Install RedGIFs API 1.0.0, configure BaseCore and fetch API/HTML metadata using Python 3.12 or newer."
+summary: "Install RedGIFs API 1.2.0, configure BaseCore and fetch API/HTML metadata using Python 3.12 or newer."
 public_url: "https://docs.echteralsfake.me/redgifs/"
 aliases:
   - "RedGIFs API getting started"
@@ -14,7 +14,7 @@ keywords:
 
 # RedGIFs API getting started
 
-Version **1.1.0**. Distribution: `unofficial-api-for-redgifs`. Import: `redgifs_api`.
+Version **1.2.0**. Distribution: `unofficial-api-for-redgifs`. Import: `redgifs_api`.
 Requires Python 3.12+, `eaf-base-api>=4.3.0`, and `selectolax`.
 
 Install from PyPI:
@@ -58,7 +58,7 @@ HTTP 401. API authorization headers are not copied to CDN requests or global hea
 
 Videos and images have independent `api` and `html` sources. API loading defaults on;
 HTML loading defaults off. Display `title` requires HTML. Users, niches and collections
-have an `api` source only. No account, separate Model/Channel, or Gallery class exists.
+have an `api` source only. Use [Account](reference/account.md) for liked media, saved collections and following.
 
 Validation is incomplete: the final 2026-11-10 run had **38 passed / 12 failed / 0 skipped**,
 with all terminal failures caused by HTTP 429. Earlier runs also demonstrated upstream

@@ -37,6 +37,10 @@ client_custom = Client(core=BaseCore())
 
 ## Methods
 
+## get_account
+
+`client.get_account(cookies)` returns an `Account` for cookie-authenticated listings. [Account reference](account.md)
+
 ## get_video
 
 Fetches a video profile page and returns a populated `Video` object. Parses the media definition variants.

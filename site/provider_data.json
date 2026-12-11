@@ -1,0 +1,638 @@
+{
+  "beeg": {
+    "description": "Read durations, tag lists, and catalog titles from Beeg video IDs.",
+    "caveat": "The public metadata loader accepts bare IDs and complete Beeg URLs. Account library features require an authorized session.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "tags": [
+        "studio",
+        "interview"
+      ]
+    },
+    "test_path": "beeg_api/tests/test_video.py",
+    "additional_fields": [
+      "video_id",
+      "author",
+      "people",
+      "owners",
+      "publish_date",
+      "thumbnail"
+    ],
+    "release_date": "2026-11-26",
+    "operations": [
+      "Client.get_video",
+      "Video.download"
+    ],
+    "search_description": "Look up Beeg videos by ID or URL, read durations and tags, and download media with the unofficial Beeg Python API."
+  },
+  "bellesa": {
+    "description": "Retrieve Bellesa scene metadata, performer credits, and category records.",
+    "caveat": "The API supplies catalog metadata. Load the media source separately to inspect the available qualities.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "categories": [
+        "interview"
+      ]
+    },
+    "test_path": "bellesa_api/tests/test_video.py",
+    "additional_fields": [
+      "primary_category",
+      "title_tag",
+      "tags",
+      "views",
+      "content_providers",
+      "publish_date",
+      "available_qualities"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_performer",
+      "Video.download"
+    ],
+    "search_description": "Find Bellesa scenes by performer or channel, inspect video qualities, and retrieve credits with the unofficial async Python API."
+  },
+  "empflix": {
+    "description": "Inspect EMPFlix video details, uploader credits, and listing metadata.",
+    "caveat": "The video page provides uploader details. A page may omit the uploader or its verification status.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "author_name": "Studio archive"
+    },
+    "test_path": "empflix_api/tests/test_video.py",
+    "additional_fields": [
+      "video_id",
+      "author_verified",
+      "views",
+      "rating_votes",
+      "mosaic_url_template",
+      "video_qualities"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Search EMPFlix listings, read uploader credits, and browse pornstar and channel records in Python. Includes installation and async examples."
+  },
+  "eporner": {
+    "description": "Query Eporner video records for duration in seconds, publication dates, and keywords.",
+    "caveat": "The default API request supplies keywords and numeric duration. Category and performer data need the HTML source.",
+    "sample": {
+      "title": "Studio session",
+      "length_seconds": 248,
+      "keywords": [
+        "studio",
+        "interview"
+      ]
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "video_id",
+      "views",
+      "publish_date",
+      "thumbnails",
+      "rating_count",
+      "categories",
+      "performers"
+    ],
+    "release_date": "2026-11-30",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Fetch Eporner video IDs, durations, views, and keywords in Python. Run the async example and compare its output with a recorded API call."
+  },
+  "hqporner": {
+    "description": "Read HQPorner titles, running times, tags, and performer credits.",
+    "caveat": "Duration is represented by the length string supplied by the page. A missing page field can resolve to None.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "tags": [
+        "studio",
+        "interview"
+      ]
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "pornstars",
+      "publish_date",
+      "thumbnail",
+      "cdn_url",
+      "direct_download_urls"
+    ],
+    "release_date": "2026-10-27",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Video.download"
+    ],
+    "search_description": "Find HQPorner videos by actress or category, read running times and tags, and download media with the unofficial async Python API."
+  },
+  "missav": {
+    "description": "Extract MissAV titles, publication dates, and keyword metadata.",
+    "caveat": "The HTML loader returns keywords as a string. Keep its original representation when serializing records.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "keywords": "studio, interview"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "publish_date",
+      "thumbnail",
+      "m3u8_base_url"
+    ],
+    "release_date": "2026-10-27",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Video.download"
+    ],
+    "search_description": "Search MissAV and extract video titles, publication dates, and keywords from HTML with an async Python client."
+  },
+  "porn": {
+    "description": "Inspect Porn.com scenes, playback availability, and source indexes.",
+    "caveat": "Read is_playable before using a scene’s media links. Availability can vary between records.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "is_playable": true
+    },
+    "test_path": "porn_api/tests/test_video.py",
+    "additional_fields": [
+      "language",
+      "tags",
+      "author_name",
+      "thumbnail_count",
+      "source_name",
+      "unavailable_reason"
+    ],
+    "release_date": "2026-11-30",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Search Porn.com scenes in Python, inspect playback availability before reading media sources, and browse channel and pornstar records."
+  },
+  "porndoe": {
+    "description": "Read PornDoe scene records, publication dates, and uploader credits.",
+    "caveat": "Use video_id for the public page identifier. The model exposes the internal identifier separately.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "author_name": "Studio archive"
+    },
+    "test_path": "tests/test_live.py",
+    "additional_fields": [
+      "internal_video_id",
+      "producers",
+      "publishers",
+      "rating_percent",
+      "is_exclusive",
+      "is_vr"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Fetch PornDoe scene IDs and uploader credits, search the catalog, and look up channels and performers with the unofficial Python API."
+  },
+  "pornhat": {
+    "description": "Retrieve Pornhat video metadata, publication dates, and creator links.",
+    "caveat": "Use the HTML loader for the title and publication date. Individual pages can omit creator or date fields.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "publish_date": "2026-03-14"
+    },
+    "test_path": "pornhat_api/tests/test_video.py",
+    "additional_fields": [
+      "video_id",
+      "language",
+      "tags",
+      "author_name",
+      "poster_url",
+      "is_hd"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_model",
+      "Video.download"
+    ],
+    "search_description": "Look up Pornhat models and channels, search scenes, and load creator links and publication dates from HTML in Python."
+  },
+  "pornhub": {
+    "description": "Retrieve Pornhub video metadata, tags, and category records with an async Python client.",
+    "caveat": "The API loader supplies title, duration, and tags. Enable HTML loading for uploader details and advertised qualities.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "tags": [
+        "studio",
+        "interview"
+      ]
+    },
+    "test_path": "pornhub_api/tests/test_video.py",
+    "additional_fields": [
+      "views",
+      "categories",
+      "likes",
+      "publish_date",
+      "available_qualities",
+      "author_name",
+      "rating_percent"
+    ],
+    "release_date": "2026-11-27",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Client.get_model",
+      "Client.get_playlist",
+      "Client.get_album",
+      "Client.get_short",
+      "Client.get_gif",
+      "Video.download"
+    ],
+    "search_description": "Search Pornhub videos, browse channels and pornstar profiles, and download HLS or MP4 with an unofficial async Python client. Run a filtered search example."
+  },
+  "porntrex": {
+    "description": "Retrieve PornTrex publication dates, author names, tags, and categories.",
+    "caveat": "Author and publication date come from page markup and can be absent on individual entries.",
+    "sample": {
+      "title": "Studio session",
+      "author": "Studio archive",
+      "publish_date": "2026-03-14"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "duration",
+      "views",
+      "description",
+      "subscribers_count",
+      "video_qualities",
+      "thumbnail"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_model",
+      "Video.download"
+    ],
+    "search_description": "Search PornTrex, open model and channel records, and read author names, tags, and categories with the unofficial Python API."
+  },
+  "redgifs": {
+    "description": "Inspect RedGIFs clip duration, tags, and creator metadata by clip ID or URL.",
+    "caveat": "The API provides duration and tags. Loading the HTML source adds the page title.",
+    "sample": {
+      "author": "Studio archive",
+      "duration": 248.5,
+      "tags": [
+        "studio",
+        "interview"
+      ]
+    },
+    "test_path": "redgifs_api/tests/test_video.py",
+    "additional_fields": [
+      "views",
+      "likes",
+      "width",
+      "height",
+      "has_audio",
+      "available_qualities",
+      "niche_ids"
+    ],
+    "release_date": "2026-12-11",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Video.download",
+      "Client.get_account"
+    ],
+    "search_description": "Resolve a RedGIFs clip ID or URL in Python. Read duration and tags from the API, load titles from HTML, and download clips."
+  },
+  "redtube": {
+    "description": "Read RedTube video records alongside uploader and playlist metadata.",
+    "caveat": "Uploader names are populated from the video page. Use the channel or publisher guides for separate collection records.",
+    "sample": {
+      "title": "Studio session",
+      "author_name": "Studio archive",
+      "publish_date": "2026-03-14"
+    },
+    "test_path": "redtube_api/tests/test_video.py",
+    "additional_fields": [
+      "duration",
+      "locale",
+      "is_vr",
+      "uploader_id",
+      "is_verified",
+      "rating_percent"
+    ],
+    "release_date": "2026-11-25",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Client.get_playlist",
+      "Video.download"
+    ],
+    "search_description": "Fetch RedTube playlists, channels, and uploader metadata or search for videos with the unofficial async RedTube Python API."
+  },
+  "spankbang": {
+    "description": "Retrieve SpankBang video titles, durations, uploader names, and tags.",
+    "caveat": "Metadata comes from the video page. Clips still being processed may be unavailable.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "author": "Studio archive"
+    },
+    "test_path": "spankbang_api/tests/test_video.py",
+    "additional_fields": [
+      "description",
+      "tags",
+      "rating",
+      "resolution",
+      "video_qualities",
+      "thumbnail"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Search SpankBang videos and follow results into channel and pornstar profiles. Inspect available video metadata and download with Python."
+  },
+  "thumbzilla": {
+    "description": "Read Thumbzilla video details, studio credits, and publication dates.",
+    "caveat": "Publication dates are strings from the HTML source. Preserve the source format until your application normalizes it.",
+    "sample": {
+      "title": "Studio session",
+      "author_name": "Studio archive",
+      "publish_date": "2026-03-14"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "video_id",
+      "duration",
+      "performers",
+      "views",
+      "description",
+      "preview_video_url"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Client.get_playlist",
+      "Video.download"
+    ],
+    "search_description": "Read Thumbzilla playlists, fetch channels and pornstar profiles, and download videos with the unofficial Thumbzilla Python API."
+  },
+  "tnaflix": {
+    "description": "Inspect TNAFlix video records, uploader names, and preview metadata.",
+    "caveat": "Video duration is available as seconds and formatted text. A listing may need a full video fetch for detailed fields.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "author_name": "Studio archive"
+    },
+    "test_path": "tnaflix_api/tests/test_video.py",
+    "additional_fields": [
+      "author_verified",
+      "likes",
+      "categories",
+      "publish_date",
+      "rating_percent",
+      "preview_video_url"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Search TNAFlix videos, retrieve channel and performer records, and inspect video metadata with an async Python client."
+  },
+  "tube8": {
+    "description": "Read Tube8 video metadata including view counts and credited uploaders.",
+    "caveat": "The page exposes views as text. Normalize that value before performing numeric comparisons.",
+    "sample": {
+      "title": "Studio session",
+      "views": "12840",
+      "author_name": "Studio archive"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "duration",
+      "embed_url",
+      "performers",
+      "description",
+      "publish_date",
+      "uploader_url"
+    ],
+    "release_date": "2026-11-25",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download"
+    ],
+    "search_description": "Explore Tube8 video metadata, channels, and pornstar profiles in Python. Install the async client and look up its search and download methods."
+  },
+  "xfreehd": {
+    "description": "Retrieve XFreeHD video metadata, uploader details, and category labels.",
+    "caveat": "The model can flag private videos. Metadata availability depends on the visibility of the source page.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "author": "Studio archive"
+    },
+    "test_path": "xfreehd_api/tests/test_video.py",
+    "additional_fields": [
+      "tags",
+      "categories",
+      "author_subscribers",
+      "is_private",
+      "views",
+      "publish_date"
+    ],
+    "release_date": "2026-11-30",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_album",
+      "Video.download"
+    ],
+    "search_description": "Fetch XFreeHD albums and videos, search titles, and download video media in Python. Includes an async example and the package test suite."
+  },
+  "xhamster": {
+    "description": "Inspect xHamster video duration, rating percentages, and uploader details.",
+    "caveat": "rating_percentage is a numeric percentage when present. Optional fields can be absent on unrated videos.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "rating_percentage": 94
+    },
+    "test_path": "xhamster_api/tests/test_video.py",
+    "additional_fields": [
+      "uploader_name",
+      "likes",
+      "views",
+      "comments_count",
+      "orientation",
+      "max_resolution"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Client.get_short",
+      "Video.download"
+    ],
+    "search_description": "Read xHamster ratings and uploader details, fetch shorts, or browse channels and pornstar profiles with the unofficial Python API."
+  },
+  "xnxx": {
+    "description": "Read XNXX video titles, duration strings, uploader metadata, and tags.",
+    "caveat": "The HTML loader records publication-date provenance separately in publish_date_source.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "author": "Studio archive"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "video_id",
+      "description",
+      "tags",
+      "publish_date",
+      "publish_date_source",
+      "max_quality"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Video.download"
+    ],
+    "search_description": "Search XNXX videos in Python and read titles, duration strings, tags, and uploader metadata, including publication-date provenance."
+  },
+  "xvideos": {
+    "description": "Read XVideos titles, view counts, uploader credits, and playlist metadata.",
+    "caveat": "The video model exposes views as a string. Preserve the original value or normalize it before aggregation.",
+    "sample": {
+      "title": "Studio session",
+      "views": "12840",
+      "author_name": "Studio archive"
+    },
+    "test_path": "xvideos_api/tests/test_video.py",
+    "additional_fields": [
+      "video_id",
+      "tags",
+      "likes",
+      "length",
+      "comment_count",
+      "publish_date_source",
+      "performers"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Client.get_playlist",
+      "Video.download"
+    ],
+    "search_description": "Read an XVideos playlist into JSON Lines with Python. Browse channels and pornstar profiles or search the video catalog with the unofficial async client."
+  },
+  "youjizz": {
+    "description": "Retrieve YouJizz video titles, durations, and viewing statistics.",
+    "caveat": "The default API loader populates the fields shown here. Enable HTML loading for tags and available qualities.",
+    "sample": {
+      "title": "Studio session",
+      "duration": 248,
+      "views": "12840"
+    },
+    "test_path": "youjizz_api/tests/test_video.py",
+    "additional_fields": [
+      "video_id",
+      "is_hd",
+      "available_qualities",
+      "rating",
+      "comment_count",
+      "author_name"
+    ],
+    "release_date": "2026-11-15",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Video.download"
+    ],
+    "search_description": "Search YouJizz videos, read viewing statistics from the API, and load tags and available qualities from HTML with Python."
+  },
+  "youporn": {
+    "description": "Inspect YouPorn video metadata, rating strings, and category labels.",
+    "caveat": "The video page supplies rating and length as strings. Channel and collection lookups return separate models.",
+    "sample": {
+      "title": "Studio session",
+      "length": "04:08",
+      "rating": "94%"
+    },
+    "test_path": "tests/test_audit_regressions.py",
+    "additional_fields": [
+      "views",
+      "tags",
+      "performers",
+      "uploader_name",
+      "uploader_type",
+      "publish_date"
+    ],
+    "release_date": "2026-12-11",
+    "operations": [
+      "Client.get_video",
+      "Client.search_videos",
+      "Client.get_channel",
+      "Client.get_pornstar",
+      "Video.download",
+      "Client.get_account"
+    ],
+    "search_description": "Fetch YouPorn video ratings, lengths, and categories in Python, search videos, and look up channel and pornstar records."
+  }
+}

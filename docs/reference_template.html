@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · EAF Docs</title>
+    <link rel="stylesheet" href="/assets/reference.css" />
+    <script src="/assets/reference.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div>
+        <a class="brand" href="/"> <b aria-hidden="true">E/</b> EAF Docs</a>
+        <a href="/mcp/">MCP setup</a>
+        <button id="openSearch">Search docs <kbd>Ctrl K</kbd></button>
+        <button id="theme" aria-label="Change color theme">◐</button>
+      </div>
+    </header>
+    <div class="{layout}">
+      {aside}
+      <main id="main">{mobile}{contents}{body}</main>
+      {rail}
+    </div>
+    <footer>{footer}</footer>
+    <dialog id="searchDialog" aria-label="Search documentation">
+      <form method="dialog">
+        <label for="query">Search documentation</label>
+        <button aria-label="Close search">×</button>
+      </form>
+      <input id="query" type="search" placeholder="Package, topic, or method" />
+      <div id="results" aria-live="polite"></div>
+    </dialog>
+    <div class="sr" id="status" role="status"></div>
+    <script type="application/json" id="aliases">
+      {aliases}
+    </script>
+  </body>
+</html>

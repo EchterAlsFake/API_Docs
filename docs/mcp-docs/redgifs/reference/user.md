@@ -79,3 +79,5 @@ A missing/unavailable profile must not become an empty successful User. Upstream
 ordering can repeat/omit IDs across pages, and public counts can be stale. See
 [iteration evidence](../guides/iteration-and-results.md) and
 [validation status](../guides/live-validation.md).
+
+`user.items(pages=1, start_page=1, count=40, iterator_config=None)` yields both GIFs and images in profile order.

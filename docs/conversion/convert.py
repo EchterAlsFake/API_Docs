@@ -9,18 +9,26 @@ import json
 import os
 import posixpath
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 
 import html2text
 from bs4 import BeautifulSoup, Tag
 
 
-ROOT = Path(__file__).resolve().parents[1]
+# The archival converter consumes complete guides in the original import layout.
+DOCS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(DOCS))
+from build import build_conversion_input
+
+_input = TemporaryDirectory()
+ROOT = Path(_input.name)
 DIST = ROOT / "dist"
-OUT = ROOT / "mcp-docs"
-REPORT = ROOT / "conversion"
+OUT = DOCS / "mcp-docs"
+REPORT = DOCS / "conversion"
 BASE_URL = "https://docs.echteralsfake.me/"
 
 DISPLAY_NAMES = {
@@ -94,6 +102,7 @@ def section_map(package: str, section_id: str) -> str:
             "iterator-config": "eaf-base-api/configuration/iterator-config.md",
             "error-policy": "eaf-base-api/guides/retry-and-error-handling.md",
             "scrape-results": "eaf-base-api/reference/scrape-stream-and-result.md",
+            "pagination": "eaf-base-api/guides/pagination.md",
             "downloads": "eaf-base-api/configuration/downloads.md",
             "provider-helpers": "eaf-base-api/reference/provider-helpers.md",
             "utilities": "eaf-base-api/reference/utilities.md",
@@ -268,6 +277,8 @@ def transparency_spec() -> DocSpec:
 
 
 def all_specs() -> list[DocSpec]:
+    if not DIST.exists():
+        build_conversion_input(DIST)
     specs = portal_specs() + eaf_specs()
     for package in DISPLAY_NAMES:
         if package != "eaf_base_api":

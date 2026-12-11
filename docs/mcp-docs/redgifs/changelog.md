@@ -14,6 +14,10 @@ keywords:
 
 # Changelog — RedGIFs API
 
+## 1.2.0
+
+- Added accounts, liked GIFs and images, private collections, followed creators, mixed profile listings and automatic media type lookup. See [Account](reference/account.md).
+
 ## 1.1.0 — 2026-11-15
 
 - Follow the server's page totals for search and profiles. Collection streams keep the source order of images and videos.
