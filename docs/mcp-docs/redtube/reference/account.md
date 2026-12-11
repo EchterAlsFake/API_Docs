@@ -1,7 +1,7 @@
 ---
 title: "Account — RedTube API"
 summary: "Use get_history, get_liked_videos, get_favorites, get_playlists and get_subscriptions with a signed-in RedTube session."
-public_url: "https://docs.echteralsfake.me/redtube/reference/account/"
+public_url: "https://docs.echteralsfake.me/redtube/#account"
 aliases:
   - "RedTube account"
 keywords:

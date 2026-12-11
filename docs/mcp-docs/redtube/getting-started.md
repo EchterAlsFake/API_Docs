@@ -30,7 +30,7 @@ For **TS→MP4 remuxing** and metadata tagging support (recommended for HLS down
 **Note**
 Requires **Python ≥ 3.12**. `eaf-base-api>=4.3.0` is installed automatically.
 
-Release **2.0.1** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
+For Brave account import in **2.1.0**, install `pip install "unofficial-api-for-redtube[browser]==2.1.0"`. [Account setup and listings](reference/account.md)
 
 ## Quick Start
 
