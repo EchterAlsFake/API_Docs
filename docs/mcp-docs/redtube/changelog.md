@@ -13,6 +13,10 @@ keywords:
 
 Records the versions and documented changes for the Redtube API.
 
+## 2.1.0 — 2026-12-11
+
+- Read account history, liked videos, favorites, playlists and subscribed creators with session cookies. [Account reference](reference/account.md)
+
 ## 2.0.1 — 2026-11-25
 
 - New sessions no longer set cookies that assert age or access status.

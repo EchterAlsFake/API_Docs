@@ -7,6 +7,7 @@ aliases:
 keywords:
   - "Redtube"
   - "Client"
+  - "get_account"
   - "get_video"
   - "get_pornstar"
   - "get_playlist"
@@ -38,6 +39,10 @@ client_custom = Client(core=BaseCore())
 - core BaseCore — Networking core instance (default: `BaseCore()`)
 
 ## Methods
+
+## get_account
+
+From 2.1.0, `client.get_account(cookies)` returns a read-only account handle. Pass a browser cookie jar or a cookie mapping. [Account reference](account.md)
 
 ## get_video
 
